@@ -1,0 +1,38 @@
+=== ufw diag 2026-12-04T12:45:27Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+docker.io	29.1.3-0ubuntu4.1
+podman	5.7.0+ds2-3build1
+ufw	0.36.2-9build1
+ufw.conf as packaged: ENABLED=no
+Firewall is active and enabled on system startup
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+port 8002 rootful podman: blocked
+netavark firewall driver: 
+iptables FORWARD policy: -P FORWARD DROP
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+# Warning: table ip6 filter is managed by iptables-nft, do not touch!
+netavark nft tables: 1
+Default: deny (incoming), allow (outgoing), deny (routed)
+--- after ufw default allow routed: -P FORWARD ACCEPT
+port 8002 rootful podman: REACHABLE
+=== firewalld public diag 2026-12-04T12:46:26Z
+firewalld-2.5.2-1.fc45.noarch
+moby-engine-29.10.1-1.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+running
+default zone: public
+  services: dhcpv6-client mdns ssh
+  ports: 
+public (default)   interfaces: eth0 
+port 8002 rootful podman: REACHABLE
+netavark firewall driver: 
+docker   interfaces: docker0 trusted   sources: 10.88.0.0/16 public (default) 
+trusted sources: 10.88.0.0/16
+allow-host-ipv6 docker-forwarding gateway-dmz-to-HOST gateway-lan-to-HOST gateway-lan-to-work gateway-lan-to-world gateway-world-to-HOST 
+--- after removing 10.88.0.0/16 from the trusted zone
+port 8002 rootful podman: REACHABLE

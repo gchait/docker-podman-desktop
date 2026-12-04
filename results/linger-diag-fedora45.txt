@@ -1,0 +1,18 @@
+user manager at boot: inactive
+● q.service
+     Loaded: loaded (/home/dev/.config/containers/systemd/q.container; generated)
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: active (running) since Fri 2026-12-04 12:43:37 UTC; 1min 27s ago
+ Invocation: 1a97093efd7c422f889c9a1f4c543702
+[ 8804.120463] b1b10428ad70 systemd[224]: Starting q.service...
+[ 8804.317568] b1b10428ad70 podman[256]: system refresh
+[ 8804.320544] b1b10428ad70 q[256]: Trying to pull docker.io/library/alpine:3.20...
+[ 8804.320587] b1b10428ad70 q[256]: Pulling image //alpine:3.20 inside systemd: setting pull timeout to 5m0s
+[ 8805.869514] b1b10428ad70 q[256]: Getting image source signatures
+[ 8805.870163] b1b10428ad70 q[256]: Copying blob sha256:25f1d6b1951ac8eb3740558fe94cb83d377bdadf95fd9f98b50d2e1b96130471
+[ 8806.427052] b1b10428ad70 q[256]: Copying config sha256:bf8527eb54c3680e728d5b4b383a8ba730d72dae7236fbc8dff97ed6b224a731
+[ 8806.455515] b1b10428ad70 q[256]: Writing manifest to image destination
+[ 8806.583489] b1b10428ad70 podman[256]: container start 662587a602405291fa32316d768ff126bc79c1124bbced67959d8c5100bd31b1 (image=docker.io/library/alpine:3.20, name=systemd-q, PODMAN_SYSTEMD_UNIT=q.service)
+[ 8806.583757] b1b10428ad70 systemd[224]: Started q.service.
+[ 8806.593461] b1b10428ad70 q[256]: 662587a602405291fa32316d768ff126bc79c1124bbced67959d8c5100bd31b1

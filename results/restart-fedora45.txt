@@ -1,0 +1,19 @@
+=== 2026-12-04T10:46:52Z
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+unit enablement as packaged: docker.service=disabled docker.socket=enabled podman.socket=disabled podman-restart.service=disabled
+user units as packaged: podman.socket=disabled podman-restart.service=disabled
+--- started
+  docker.service before any docker call: active
+  docker: d-unless=running restarts=0
+  podman: p-always=running systemd-q=running restarts=0
+  quadlet q.service: active NRestarts=0
+--- crash: SIGKILL to each container's main process, then 20s
+  docker.service before any docker call: active
+  docker: d-unless=running restarts=1
+  podman: p-always=running systemd-q=running restarts=1
+  quadlet q.service: active NRestarts=1
+--- reboot: restart the sandbox, start nothing by hand, wait 30s after boot
+  docker.service before any docker call: inactive
+  docker: d-unless=running restarts=0
+  podman: p-always=exited systemd-q=running restarts=0
+  quadlet q.service: active NRestarts=0

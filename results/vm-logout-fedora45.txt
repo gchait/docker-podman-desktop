@@ -1,0 +1,10 @@
+=== 2026-12-04T14:24:29Z
+podman-6.1.3-1.fc45.x86_64
+systemd-262-3.fc45.x86_64
+/usr/lib/systemd/logind.conf:#KillUserProcesses=no
+--- linger disabled, dev logged in: active
+1393 sleep 1001 1436 sleep 1002
+    30s after dev's last session ended: sessions=0 user@1001=inactive processes: none
+--- linger enabled, dev logged in: active
+1928 sleep 1001 1968 sleep 1002
+    30s after dev's last session ended: sessions=1 user@1001=active processes: 1928 sleep 1001 1968 sleep 1002

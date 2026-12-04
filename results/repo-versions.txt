@@ -1,0 +1,111 @@
+=== registry.fedoraproject.org/fedora:45 (2026-12-03T20:37:22Z)
+Unable to find image 'registry.fedoraproject.org/fedora:45' locally
+45: Pulling from fedora
+a9bb4fb23322: Pulling fs layer
+a9bb4fb23322: Verifying Checksum
+a9bb4fb23322: Download complete
+a9bb4fb23322: Pull complete
+Digest: sha256:e61010c2e5b14f0805903f20f7f91d336c1a9fd9ecd064b9bc0821a4f2e968e3
+Status: Downloaded newer image for registry.fedoraproject.org/fedora:45
+distrobox 1.8.2.6-1.fc45 updates
+docker-buildx 0.39.1-1.fc45 updates
+docker-cli 29.9.3-1.fc45 updates
+docker-compose 5.8.0-1.fc45 updates
+docker-compose-switch 1.0.5-11.fc45 fedora
+moby-engine 29.9.3-1.fc45 updates
+podman 5:6.2.1-1.fc45 updates
+podman-compose 1.6.0-2.fc45 fedora
+podman-docker 5:6.2.1-1.fc45 updates
+toolbox 0.4-1.fc45 updates
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+
+=== registry.fedoraproject.org/fedora:44 (2026-12-03T20:37:46Z)
+Unable to find image 'registry.fedoraproject.org/fedora:44' locally
+44: Pulling from fedora
+06a6f19bd540: Pulling fs layer
+06a6f19bd540: Waiting
+06a6f19bd540: Verifying Checksum
+06a6f19bd540: Download complete
+06a6f19bd540: Pull complete
+Digest: sha256:d317f1db22b7782036867979e7333f58c81d46a3d9a5ca8e07812118b3373709
+Status: Downloaded newer image for registry.fedoraproject.org/fedora:44
+distrobox 1.8.2.5-1.fc44 updates
+docker-buildx 0.39.1-1.fc44 updates
+docker-cli 29.9.3-1.fc44 updates
+docker-compose 5.7.1-1.fc44 updates
+docker-compose-switch 1.0.5-10.fc44 fedora
+moby-engine 29.9.3-1.fc44 updates
+podman 5:5.8.9-1.fc44 updates
+podman-compose 1.6.0-1.fc44 updates
+podman-docker 5:5.8.9-1.fc44 updates
+toolbox 0.3-4.fc44 fedora
+PRETTY_NAME="Fedora Linux 44 (Container Image)"
+
+=== ubuntu:26.04 (2026-12-03T20:41:48Z)
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+podman 5.7.0+ds2-3build1 resolute/universe
+podman-docker 5.7.0+ds2-3build1 resolute/universe
+podman-compose 1.5.0-2 resolute/universe
+docker.io 29.1.3-0ubuntu4.1 updates/universe
+docker-compose (none) 
+docker-compose-v2 2.40.3+ds1-0ubuntu1 resolute/universe
+docker-buildx 0.30.1-0ubuntu1 resolute/universe
+docker-cli (none) 
+containerd 2.2.2-0ubuntu1.2 updates/main
+distrobox 1.8.2.4-1 resolute/universe
+podman-toolbox 0.0.99.4-2build1 resolute/universe
+Components: main universe restricted multiverse
+Components: main universe restricted multiverse
+
+=== ubuntu:26.10 (2026-12-03T20:42:03Z)
+PRETTY_NAME="Ubuntu 26.10"
+podman 5.8.6+ds1-2 stonking/universe
+podman-docker 5.8.6+ds1-2 stonking/universe
+podman-compose 1.6.0-1 stonking/universe
+docker.io 29.7.2-0ubuntu1 stonking/main
+docker-compose (none) 
+docker-compose-v2 2.40.3+ds2-0ubuntu2 stonking/universe
+docker-buildx 0.36.1-0ubuntu1 stonking/universe
+docker-cli (none) 
+containerd 2.3.4+dfsg1-0ubuntu2 stonking/main
+distrobox 1.8.2.5-1 stonking/universe
+podman-toolbox 0.0.99.4-2build1 stonking/universe
+Components: main universe restricted multiverse
+Components: main universe restricted multiverse
+
+=== debian:13 (2026-12-03T20:42:21Z)
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+podman 5.4.2+ds1-2+b2 trixie/main
+podman-docker 5.4.2+ds1-2+b2 trixie/main
+podman-compose 1.3.0-1 trixie/main
+docker.io 26.1.5+dfsg1-9+deb13u1+b1 trixie/main
+docker-compose 2.26.1-4 trixie/main
+docker-compose-v2  
+docker-buildx 0.13.1+ds1-3 trixie/main
+docker-cli 26.1.5+dfsg1-9+deb13u1+b1 trixie/main
+containerd 1.7.24~ds1-6+deb13u1 trixie/main
+distrobox 1.8.1.2-1 trixie/main
+podman-toolbox 0.0.99.4-2 trixie/main
+Components: main
+Components: main
+
+=== opensuse/tumbleweed (2026-12-03T20:42:57Z)
+PRETTY_NAME="openSUSE Tumbleweed"
+   | distrobox      | package | 1.8.2.5-4.1                 | noarch | openSUSE-Tumbleweed-Oss
+   | docker         | package | 29.9.2_ce-43.1              | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-buildx  | package | 0.38.1-43.1                 | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-compose | package | 5.8.1-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | podman         | package | 6.2.0-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | podman-docker  | package | 6.2.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+   | toolbox        | package | 2.4+git20260421.7c75c12-1.2 | noarch | openSUSE-Tumbleweed-Oss
+
+=== archlinux (2026-12-03T20:47:35Z)
+podman 6.2.1-1 extra
+podman-docker 6.2.1-1 extra
+podman-compose 1.6.0-1 extra
+docker 1:29.10.1-1 extra
+docker-compose 5.8.1-1 extra
+docker-buildx 0.39.1-1 extra
+distrobox 1.8.2.6-1 extra
+toolbox 0.4-1 extra
+

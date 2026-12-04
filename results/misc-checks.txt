@@ -1,0 +1,36 @@
+=== 2026-12-04T11:00:23Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+docker.io  universe/admin
+docker.io 29.1.3-0ubuntu4.1 universe/admin
+podman  universe/admin
+docker-compose-v2  universe/admin
+podman-compose  universe/admin
+PRETTY_NAME="Ubuntu 26.10"
+docker.io  admin
+podman  universe/admin
+docker-compose-v2  universe/admin
+podman-compose  universe/admin
+Fedora 45 sysctl: 0
+rootless -p 80:80: 4d2d213099c8f7862e35da1254efba50b5254ee630fcffb216c9bc3635e68b08
+== dpd-fedora45
+no sysctl.d override
+== dpd-ubuntu2604
+no sysctl.d override
+== dpd-fedora45
+/usr/bin/dockerd-rootless-setuptool.sh
+/usr/bin/dockerd-rootless.sh
+/usr/bin/rootlesskit
+== dpd-ubuntu2604
+ls: cannot access '/usr/bin/dockerd-rootless*': No such file or directory
+ls: cannot access '/usr/bin/rootlesskit': No such file or directory
+docker.io:
+  Candidate: 29.1.3-0ubuntu4.1
+rootlesskit:
+  Candidate: 2.0.2-2build1
+-- docker.io_29.1.3-0ubuntu4.1_amd64.deb
+/usr/share/docker.io/contrib/dockerd-rootless-setuptool.sh
+/usr/share/docker.io/contrib/dockerd-rootless.sh
+-- rootlesskit_2.0.2-2build1_amd64.deb
+/usr/bin/rootlessctl
+/usr/bin/rootlesskit
+/usr/bin/rootlesskit-docker-proxy

@@ -1,0 +1,15 @@
+=== 2026-12-04T12:38:30Z
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+before reboot: q.service active
+linger: (empty = off)
+after boot, nobody logged in: user@1000.service inactive; systemd-q container created
+15s after the user manager starts (login): q.service activating; container running
+30s after the user manager starts (login): q.service activating; container running
+60s after the user manager starts (login): q.service activating; container created
+Dec 04 12:40:17 d7ee0817ece9 podman[949]: image pull bf8527eb54c3680e728d5b4b383a8ba730d72dae7236fbc8dff97ed6b224a731 docker.io/library/alpine:3.20
+Dec 04 12:40:17 d7ee0817ece9 podman[949]: container init 1aef279a87549daa0e6e7233f1736a99cf6ddc740c5291621afbc12425ab85c8 (image=docker.io/library/alpine:3.20, name=systemd-q, PODMAN_SYSTEMD_UNIT=q.service)
+Dec 04 12:40:17 d7ee0817ece9 podman[949]: container start 1aef279a87549daa0e6e7233f1736a99cf6ddc740c5291621afbc12425ab85c8 (image=docker.io/library/alpine:3.20, name=systemd-q, PODMAN_SYSTEMD_UNIT=q.service)
+Dec 04 12:40:17 d7ee0817ece9 systemd[911]: Started q.service.
+Dec 04 12:40:17 d7ee0817ece9 q[949]: 1aef279a87549daa0e6e7233f1736a99cf6ddc740c5291621afbc12425ab85c8
+linger on, reboot again:
+after boot, nobody logged in: user@1000.service active; q.service active

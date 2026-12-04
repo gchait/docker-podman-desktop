@@ -1,0 +1,25 @@
+=== 2026-12-04T10:27:31Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+0.91.0
+--- rootful Docker (docker group)
+
+up_exit=0
+"outcome":"success"
+  (took 120s)
+  userns flags the CLI passed: none
+uid=1001(vscode) gid=1001(vscode) groups=1001(vscode),999(nvm)
+v22.23.5
+host view of workspace files:
+proj/created-in-container owner=dev(1001)
+  proj/created-by-exec owner=dev(1001)
+--- rootless Podman (--docker-path podman)
+
+up_exit=0
+"outcome":"success"
+  (took 99s)
+  userns flags the CLI passed: --userns=keep-id
+uid=1001(vscode) gid=1001(vscode) groups=1001(vscode),999(nvm)
+v22.23.5
+host view of workspace files:
+proj/created-in-container owner=dev(1001)
+  proj/created-by-exec owner=dev(1001)

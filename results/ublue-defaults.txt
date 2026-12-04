@@ -1,0 +1,38 @@
+=== 2026-12-04T10:49:38Z
+=== ghcr.io/ublue-os/bazzite:stable
+VERSION="45.20261203 (Kinoite)"
+podman-6.2.1-1.fc45.x86_64
+distrobox-1.8.2.6-1.fc45.noarch
+Too=few arguments.= Too=few arguments.= Too=few arguments.=
+=== ghcr.io/ublue-os/aurora:stable
+VERSION="45.20261201.1 (Kinoite)"
+podman-6.2.1-1.fc45.x86_64
+toolbox-0.3-7.fc45.x86_64
+distrobox-1.8.2.5-100.ublue.noarch
+Too=few arguments.= Too=few arguments.= Too=few arguments.=
+=== ghcr.io/ublue-os/aurora-dx:stable
+VERSION="45.20261201.1 (Kinoite)"
+podman-6.2.1-1.fc45.x86_64
+podman-compose-1.6.0-2.fc45.noarch
+docker-ce-29.10.1-1.fc45.x86_64
+docker-ce-cli-29.10.1-1.fc45.x86_64
+docker-compose-plugin-5.8.1-1.fc45.x86_64
+toolbox-0.3-7.fc45.x86_64
+distrobox-1.8.2.5-100.ublue.noarch
+containerd.io-2.4.2-4.fc45.x86_64
+Too=few arguments.= Too=few arguments.= Too=few arguments.=
+=== ghcr.io/ublue-os/bluefin-dx:stable
+VERSION="45.20261201 (Silverblue)"
+podman-6.2.1-1.fc45.x86_64
+podman-compose-1.6.0-2.fc45.noarch
+docker-ce-29.10.1-1.fc45.x86_64
+docker-ce-cli-29.10.1-1.fc45.x86_64
+docker-compose-plugin-5.8.1-1.fc45.x86_64
+toolbox-0.3-7.fc45.x86_64
+distrobox-1.8.2.5-100.ublue.noarch
+containerd.io-2.4.2-4.fc45.x86_64
+Too=few arguments.= Too=few arguments.= Too=few arguments.=
+=== ghcr.io/ublue-os/bluefin-dx:stable unit enablement (symlinks and presets)
+docker.socket
+podman.socket
+enable docker.socket

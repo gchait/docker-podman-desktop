@@ -1,0 +1,42 @@
+=== 2026-12-04T14:04:45Z
+docker.io	29.1.3-0ubuntu4.1
+podman	5.7.0+ds2-3build1
+ufw	0.36.2-9build1
+ufw as installed: Status: inactive
+Status: active
+Default: deny (incoming), allow (outgoing), deny (routed)
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+7.0.0-43-generic
+docker.service=enabled docker.socket=enabled
+net.ipv4.ip_unprivileged_port_start = 1024
+rootless -p 80:80: 
+local check from inside: 8000=200 8001=200 8002=200 8003=200 1024=200
+--- probes: ufw on, deny incoming
+  8000 host process: blocked (000)
+  8001 Docker: REACHABLE (200)
+  8002 rootful Podman: blocked (000)
+  8003 rootless Podman: blocked (000)
+  1024 rootless Podman on 1024: blocked (000)
+--- probes: control: ufw off
+  8000 host process: REACHABLE (200)
+  8001 Docker: REACHABLE (200)
+  8002 rootful Podman: REACHABLE (200)
+  8003 rootless Podman: REACHABLE (200)
+  1024 rootless Podman on 1024: REACHABLE (200)
+--- before reboot
+  docker.service before any docker call: active
+  user@1001.service: active
+  docker containers: d-unless=running
+  dev's container processes: 6131 sleep infinity 6176 sleep infinity
+--- after reboot, linger disabled, dev not logged in
+  docker.service before any docker call: active
+  user@1001.service: inactive
+  docker containers: d-unless=running
+  dev's container processes: none
+  dev logs in over ssh; 20s later: q.service=active p-always=exited systemd-q=running
+--- after reboot, linger enabled, dev not logged in
+  docker.service before any docker call: active
+  user@1001.service: active
+  docker containers: d-unless=running
+  dev's container processes: 1742 sleep infinity
+  dev logs in over ssh; 20s later: q.service=active p-always=exited systemd-q=running

@@ -1,0 +1,9 @@
+=== 2026-12-04T14:04:45Z
+netavark	1.16.1-3.1
+podman	5.7.0+ds2-3build1
+ufw	0.36.2-9build1
+local: 200
+no Docker installed, ufw on, deny incoming: rootful Podman blocked   [ip_forward=1 -P FORWARD DROP]
+no Docker installed, ufw off: rootful Podman REACHABLE   [ip_forward=1 -P FORWARD ACCEPT]
+Docker installed and running, ufw on, deny incoming: rootful Podman blocked   [ip_forward=1 -P FORWARD DROP]
+Docker installed and running, ufw off: rootful Podman REACHABLE   [ip_forward=1 -P FORWARD ACCEPT]

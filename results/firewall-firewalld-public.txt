@@ -1,0 +1,22 @@
+=== zone public 2026-12-03T20:57:12Z  (rootful podman uses --cgroups=disabled only because the sandbox is nested)
+firewalld-2.5.2-1.fc45.noarch
+moby-engine-29.9.3-1.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+running
+default zone: public
+  services: dhcpv6-client mdns ssh
+  ports: 
+public (default)   interfaces: eth0 
+time="2026-12-03T20:59:22Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+port 8000 host process (control): blocked
+port 8001 docker rootful: REACHABLE
+port 8002 podman rootful: REACHABLE
+port 8003 podman rootless: blocked
+--- control: eth0 moved to the trusted zone
+docker   interfaces: docker0 trusted   interfaces: eth0   sources: 10.88.0.0/16 public (default) 
+port 8000 host process (control): REACHABLE
+port 8001 docker rootful: REACHABLE
+port 8002 podman rootful: REACHABLE
+port 8003 podman rootless: REACHABLE
+podman network backend: netavark firewall driver: netavark-2.1.0-1.fc45.x86_64
+time="2026-12-03T20:59:09.882620099Z" level=info msg="Firewalld: created docker-forwarding policy"

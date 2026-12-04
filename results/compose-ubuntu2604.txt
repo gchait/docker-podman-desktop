@@ -1,0 +1,37 @@
+=== 2026-12-04T10:20:22Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+degraded
+docker-compose-v2	2.40.3+ds1-0ubuntu1
+docker.io	29.1.3-0ubuntu4.1
+podman	5.7.0+ds2-3build1
+podman-compose	1.5.0-2
+active
+--- docker compose on rootful Docker (docker group)
+Docker Compose version 2.40.3+ds1-0ubuntu1
+up_exit=0 after 12s
+NAME      IMAGE                              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+p-app-1   docker.io/library/redis:7-alpine   "docker-entrypoint.s…"   app       11 seconds ago   Up 3 seconds              6379/tcp
+p-db-1    docker.io/library/redis:7-alpine   "docker-entrypoint.s…"   db        11 seconds ago   Up 10 seconds (healthy)   6379/tcp
+app-1  | PING=PONG
+app-1  | SECRET=s3cret-token
+down_exit=0
+--- podman-compose on rootless Podman
+podman-compose version 1.5.0
+up_exit=0 after 14s
+CONTAINER ID  IMAGE                             COMMAND               CREATED         STATUS                   PORTS       NAMES
+4bfc770cd47a  docker.io/library/redis:7-alpine  sh -c sleep 6 && ...  13 seconds ago  Up 12 seconds (healthy)  6379/tcp    p_db_1
+0782b69b4b0f  docker.io/library/redis:7-alpine  sh -c echo PING=$...  12 seconds ago  Up 3 seconds             6379/tcp    p_app_1
+PING=PONG
+SECRET=s3cret-token
+down_exit=0
+--- docker compose on rootless Podman socket
+Docker Compose version 2.40.3+ds1-0ubuntu1
+up_exit=0 after 8s
+NAME      IMAGE                              COMMAND                  SERVICE   CREATED          STATUS          PORTS
+p-app-1   docker.io/library/redis:7-alpine   "sh -c echo PING=$(r…"   app       11 seconds ago   Up 3 seconds    
+p-db-1    docker.io/library/redis:7-alpine   "sh -c sleep 6 && ex…"   db        11 seconds ago   Up 10 seconds
+app-1  | PING=PONG
+app-1  | SECRET=s3cret-token
+down_exit=0
+--- what `podman compose` delegates to
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<

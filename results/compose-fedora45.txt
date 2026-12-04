@@ -1,0 +1,37 @@
+=== 2026-12-04T10:18:52Z
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+running
+moby-engine-29.9.3-1.fc45.x86_64
+docker-compose-5.8.0-1.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+podman-compose-1.6.0-2.fc45.noarch
+active
+--- docker compose on rootful Docker (docker group)
+Docker Compose version 5.8.0
+up_exit=0 after 12s
+NAME      IMAGE                              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+p-app-1   docker.io/library/redis:7-alpine   "docker-entrypoint.s…"   app       11 seconds ago   Up 3 seconds              6379/tcp
+p-db-1    docker.io/library/redis:7-alpine   "docker-entrypoint.s…"   db        11 seconds ago   Up 10 seconds (healthy)   6379/tcp
+app-1  | PING=PONG
+app-1  | SECRET=s3cret-token
+down_exit=0
+--- podman-compose on rootless Podman
+podman-compose version 1.6.0
+up_exit=0 after 11s
+CONTAINER ID  IMAGE                             COMMAND               CREATED         STATUS                   PORTS       NAMES
+b776234a90f2  docker.io/library/redis:7-alpine  sh -c sleep 6 && ...  10 seconds ago  Up 10 seconds (healthy)  6379/tcp    p_db_1
+3878f294abeb  docker.io/library/redis:7-alpine  sh -c echo PING=$...  9 seconds ago   Up 3 seconds             6379/tcp    p_app_1
+[1;32m[app] |[0m [37mPING=PONG[0m
+[1;32m[app] |[0m [37mSECRET=s3cret-token[0m
+down_exit=0
+--- docker compose on rootless Podman socket
+Docker Compose version 5.8.0
+up_exit=0 after 10s
+NAME      IMAGE                              COMMAND                  SERVICE   CREATED          STATUS          PORTS
+p-app-1   docker.io/library/redis:7-alpine   "sh -c echo PING=$(r…"   app       12 seconds ago   Up 3 seconds    6379/tcp
+p-db-1    docker.io/library/redis:7-alpine   "sh -c sleep 6 && ex…"   db        12 seconds ago   Up 12 seconds   6379/tcp
+app-1  | PING=PONG
+app-1  | SECRET=s3cret-token
+down_exit=0
+--- what `podman compose` delegates to
+[4m>>>> Executing external compose provider "/usr/libexec/docker/cli-plugins/docker-compose". Please see podman-compose(1) for how to disable this message. <<<<

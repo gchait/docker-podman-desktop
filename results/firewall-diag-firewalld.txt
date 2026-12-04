@@ -1,0 +1,19 @@
+=== firewalld public diag 2026-12-04T12:48:14Z
+firewalld-2.5.2-1.fc45.noarch
+moby-engine-29.10.1-1.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+running
+default zone: public
+  services: dhcpv6-client mdns ssh
+  ports: 
+public (default)   interfaces: eth0 
+port 8002 rootful podman: REACHABLE
+netavark firewall driver: 
+docker   interfaces: docker0 trusted   sources: 10.88.0.0/16 public (default) 
+trusted sources: 10.88.0.0/16
+allow-host-ipv6 docker-forwarding gateway-dmz-to-HOST gateway-lan-to-HOST gateway-lan-to-work gateway-lan-to-world gateway-world-to-HOST 
+--- after removing 10.88.0.0/16 from the trusted zone
+port 8002 rootful podman: REACHABLE
+podman bridge zone: no zone
+--- after removing <forward/> from the public zone
+port 8002 rootful podman: REACHABLE

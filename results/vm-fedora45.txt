@@ -1,0 +1,133 @@
+=== 2026-12-04T13:41:46Z
+127.0.0.1 - - [04/Dec/2026 15:41:56] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:41:56] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:41:57] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:41:57] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:41:58] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:41:58] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:41:59] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:41:59] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:00] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:00] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:01] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:01] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:02] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:02] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:03] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:03] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:04] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:04] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:05] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:05] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:06] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:42:06] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:42:06] "GET /meta-data HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 15:42:06] "GET /user-data HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 15:42:06] "GET /vendor-data HTTP/1.1" 200 -
+VARIANT_ID=workstation
+firewalld-2.5.2-1.fc45.noarch
+moby-engine-29.10.1-1.fc45.x86_64
+podman-6.1.3-1.fc45.x86_64
+firewalld enabled as installed: enabled
+firewalld.conf: firewalld-workstation.conf
+default zone: FedoraWorkstation
+1025-65535/tcp 1025-65535/udp
+Waiting on dbus connection...
+PRETTY_NAME="Fedora Linux 45 (Workstation Edition)"
+7.2.11-300.fc45.x86_64
+docker.service=disabled docker.socket=enabled
+net.ipv4.ip_unprivileged_port_start = 1024
+rootless -p 80:80: 
+local check from inside: 8000=200 8001=200 8002=200 8003=200 1024=200
+--- probes: firewalld default zone FedoraWorkstation
+  8000 host process: REACHABLE (200)
+  8001 Docker: REACHABLE (200)
+  8002 rootful Podman: blocked (000)
+  8003 rootless Podman: REACHABLE (200)
+  1024 rootless Podman on 1024: blocked (000)
+--- probes: firewalld public zone
+  8000 host process: blocked (000)
+  8001 Docker: REACHABLE (200)
+  8002 rootful Podman: blocked (000)
+  8003 rootless Podman: blocked (000)
+  1024 rootless Podman on 1024: blocked (000)
+docker   interfaces: docker0 public (default)   interfaces: enp0s2 
+table inet firewalld {
+	chain filter_FORWARD {
+		type filter hook forward priority filter + 10; policy accept;
+		ct state { established, related } accept
+		ct status dnat accept
+		iifname "lo" accept
+		ct state invalid drop
+		ip6 daddr { ::/96, ::ffff:0.0.0.0/96, 2002::/24, 2002:a00::/24, 2002:7f00::/24, 2002:a9fe::/32, 2002:ac10::/28, 2002:c0a8::/32, 2002:e000::/19 } reject with icmpv6 addr-unreachable
+		jump filter_FORWARD_dispatch
+		reject with icmpx admin-prohibited
+	}
+}
+--- before reboot
+  docker.service before any docker call: active
+  user@1001.service: active
+  docker containers: d-unless=running
+  dev's container processes: 3731 sleep infinity 3777 sleep infinity
+127.0.0.1 - - [04/Dec/2026 15:44:06] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:06] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:07] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:07] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:08] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:08] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:09] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:09] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:10] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:10] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:11] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:11] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:12] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:12] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:13] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:13] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:14] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:14] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:15] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:15] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:16] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:44:16] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:44:16] "GET /meta-data HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 15:44:16] "GET /user-data HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 15:44:16] "GET /vendor-data HTTP/1.1" 200 -
+--- after reboot, linger disabled, dev not logged in
+  docker.service before any docker call: inactive
+  user@1001.service: inactive
+  docker containers: d-unless=running
+  dev's container processes: none
+  dev logs in over ssh; 20s later: q.service=active p-always=exited systemd-q=running
+127.0.0.1 - - [04/Dec/2026 15:45:34] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:34] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:35] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:35] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:36] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:36] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:37] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:37] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:38] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:38] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:39] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:39] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:40] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:40] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:41] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:41] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:42] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:42] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:43] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:43] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:44] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 15:45:44] "GET /network-config HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 15:45:44] "GET /meta-data HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 15:45:45] "GET /user-data HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 15:45:45] "GET /vendor-data HTTP/1.1" 200 -
+--- after reboot, linger enabled, dev not logged in
+  docker.service before any docker call: inactive
+  user@1001.service: active
+  docker containers: d-unless=running
+  dev's container processes: 955 sleep infinity
+  dev logs in over ssh; 20s later: q.service=active p-always=exited systemd-q=running

@@ -1,0 +1,11 @@
+=== 2026-12-03T20:40:30Z
+moby-engine-29.9.3-1.fc45.x86_64
+podman-6.2.1-1.fc45.x86_64
+dev groups: dev docker
+--- docker as dev
+container uid 0
+-rw-r--r-- 1 root root 0 Dec  3 20:42 /etc/written-by-dev
+--- rootless podman as dev
+0
+touch: /host-etc/podman-by-dev: Permission denied
+ls: cannot access '/etc/podman-by-dev': No such file or directory

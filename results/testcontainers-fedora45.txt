@@ -1,0 +1,60 @@
+=== 2026-12-04T10:38:52Z  (sandbox /.dockerenv removed)
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+openjdk version "25.0.5.1" 2026-11-17
+deps_exit=0
+--- rootful Docker (docker group), defaults
+mvn_exit=0
+ENGINE=[VersionComponent(details={ApiVersion=1.56, Arch=amd64, BuildTime=2026-11-03T00:00:00.000000000+00:00, Experimental=false, GitCommit=1.fc45, GoVersion=go1.27.3-X:nodwarf5, KernelVersion=6.18.58.1-microsoft-standard-WSL2, MinAPIVersion=1.40, Module=github.com/moby/moby/v2, ModuleVersion=v2.0.0+unknown, Os=linux}, name=Engine, version=29.9.3), VersionComponent(details={GitCommit=1.fc45}, name=containerd, version=2.4.2), VersionComponent(details={GitCommit=1.fc45}, name=runc, version=1.5.3), VersionComponent(details={GitCommit=}, name=tini-static, version=0.19.0)]
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.64 s -- in probe.ProbeTest
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pull complete. 2 layers, pulled in 1s (downloaded 1 bytes at 1 bytes/s)
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pulling image layers:  0 pending,  2 downloaded,  0 extracted, (0 bytes/0 bytes)
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pulling image layers:  0 pending,  2 downloaded,  1 extracted, (1 bytes/0 bytes)
+  (took 16s)
+  containers left behind 10s later: testcontainers/ryuk:0.14.0 Up 21 seconds
+--- rootless Podman, DOCKER_HOST only
+mvn_exit=0
+ENGINE=[VersionComponent(details={APIVersion=6.2.1, Arch=amd64, BuildTime=2026-11-24T00:00:00Z, Experimental=false, GitCommit=3471162efb28760529d852706c493c29245def6d, GoVersion=go1.27.4-X:nodwarf5, KernelVersion=6.18.58.1-microsoft-standard-WSL2, MinAPIVersion=4.0.0, Os=linux}, name=Podman Engine, version=6.2.1), VersionComponent(details={Package=conmon-2.2.1-2.fc45.x86_64}, name=Conmon, version=conmon version 2.2.1, commit: ), VersionComponent(details={Package=crun-1.31-1.fc45.x86_64}, name=OCI Runtime (crun), version=crun version 1.31
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.95 s -- in probe.ProbeTest
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pulling image layers:  0 pending,  2 downloaded,  0 extracted, (0 bytes/0 bytes)
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pulling image layers:  0 pending,  3 downloaded,  0 extracted, (0 bytes/0 bytes)
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Pulling image layers:  1 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)
+[docker-java-stream-347378208] INFO tc.testcontainers/ryuk:0.14.0 - Starting to pull image
+  (took 14s)
+  containers left behind 10s later: docker.io/testcontainers/ryuk:0.14.0 Up 20 seconds
+--- rootless Podman, DOCKER_HOST + socket override
+mvn_exit=0
+ENGINE=[VersionComponent(details={APIVersion=6.2.1, Arch=amd64, BuildTime=2026-11-24T00:00:00Z, Experimental=false, GitCommit=3471162efb28760529d852706c493c29245def6d, GoVersion=go1.27.4-X:nodwarf5, KernelVersion=6.18.58.1-microsoft-standard-WSL2, MinAPIVersion=4.0.0, Os=linux}, name=Podman Engine, version=6.2.1), VersionComponent(details={Package=conmon-2.2.1-2.fc45.x86_64}, name=Conmon, version=conmon version 2.2.1, commit: ), VersionComponent(details={Package=crun-1.31-1.fc45.x86_64}, name=OCI Runtime (crun), version=crun version 1.31
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.799 s -- in probe.ProbeTest
+[main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /home/dev/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/dev/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+[main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+[main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 7f4565517a8aa4983e611ec9fa8e6cf4745cc2e821c94e31ec1ed349f50d575c
+[main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.413559285S
+  (took 4s)
+  containers left behind 10s later: none
+--- rootless Podman, DOCKER_HOST + Ryuk disabled
+mvn_exit=0
+ENGINE=[VersionComponent(details={APIVersion=6.2.1, Arch=amd64, BuildTime=2026-11-24T00:00:00Z, Experimental=false, GitCommit=3471162efb28760529d852706c493c29245def6d, GoVersion=go1.27.4-X:nodwarf5, KernelVersion=6.18.58.1-microsoft-standard-WSL2, MinAPIVersion=4.0.0, Os=linux}, name=Podman Engine, version=6.2.1), VersionComponent(details={Package=conmon-2.2.1-2.fc45.x86_64}, name=Conmon, version=conmon version 2.2.1, commit: ), VersionComponent(details={Package=crun-1.31-1.fc45.x86_64}, name=OCI Runtime (crun), version=crun version 1.31
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.605 s -- in probe.ProbeTest
+Ryuk has been disabled. This can cause unexpected behavior in your environment.
+  (took 7s)
+  containers left behind 10s later: none
+--- rootless Podman only, no configuration (Docker stopped)
+mvn_exit=1
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.175 s <<< FAILURE! -- in probe.ProbeTest
+[INFO] BUILD FAILURE
+[ERROR]   ProbeTest.initializationError » IllegalState Could not find a valid Docker environment. Please see logs and check configuration
+[main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy - Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+java.lang.IllegalStateException: Could not find a valid Docker environment. Please see logs and check configuration
+java.net.ConnectException: Connection refused
+  (took 2s)
+  containers left behind 10s later: none

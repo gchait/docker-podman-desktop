@@ -1,0 +1,25 @@
+=== 2026-12-03T20:47:00Z  (rootful podman uses --cgroups=disabled only because the sandbox is nested)
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+docker.io	29.1.3-0ubuntu4.1
+podman	5.7.0+ds2-3build1
+ufw	0.36.2-9build1
+ufw.conf as packaged: ENABLED=no
+Firewall is active and enabled on system startup
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+time="2026-12-03T20:47:58Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+wget: download timed out
+port 8000 host process (control): blocked
+port 8001 docker rootful: REACHABLE
+wget: download timed out
+port 8002 podman rootful: blocked
+wget: download timed out
+port 8003 podman rootless: blocked
+--- control: ufw disabled
+port 8000 host process (control): REACHABLE
+port 8001 docker rootful: REACHABLE
+port 8002 podman rootful: REACHABLE
+port 8003 podman rootless: REACHABLE
+podman network backend: netavark; rootless port handler: pasta

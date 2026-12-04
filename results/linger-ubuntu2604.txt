@@ -1,0 +1,15 @@
+=== 2026-12-04T12:40:48Z
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+before reboot: q.service active
+linger: (empty = off)
+after boot, nobody logged in: user@1001.service inactive; systemd-q container created
+15s after the user manager starts (login): q.service activating; container stopped
+30s after the user manager starts (login): q.service activating; container stopped
+60s after the user manager starts (login): q.service activating; container created
+Dec 04 12:42:24 41dc52184c0c podman[1025]: 2026-12-04 12:42:24.131273241 +0000 UTC m=+0.122964734 image pull bf8527eb54c3680e728d5b4b383a8ba730d72dae7236fbc8dff97ed6b224a731 docker.io/library/alpine:3.20
+Dec 04 12:42:24 41dc52184c0c podman[1025]: 2026-12-04 12:42:24.214382871 +0000 UTC m=+0.206074367 container init 7fd1fb1d03e9397f5b3182931b62d2e11abba1d110e8174a6d20134300c00b20 (image=docker.io/library/alpine:3.20, name=systemd-q, PODMAN_SYSTEMD_UNIT=q.service)
+Dec 04 12:42:24 41dc52184c0c podman[1025]: 2026-12-04 12:42:24.21779245 +0000 UTC m=+0.209483952 container start 7fd1fb1d03e9397f5b3182931b62d2e11abba1d110e8174a6d20134300c00b20 (image=docker.io/library/alpine:3.20, name=systemd-q, PODMAN_SYSTEMD_UNIT=q.service)
+Dec 04 12:42:24 41dc52184c0c systemd[983]: Started q.service.
+Dec 04 12:42:24 41dc52184c0c q[1025]: 7fd1fb1d03e9397f5b3182931b62d2e11abba1d110e8174a6d20134300c00b20
+linger on, reboot again:
+after boot, nobody logged in: user@1001.service active; q.service active

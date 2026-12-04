@@ -1,0 +1,23 @@
+=== 2026-12-04T10:23:59Z
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+0.91.0
+--- rootful Docker (docker group)
+
+up_exit=0
+"outcome":"success"
+  (took 91s)
+uid=1000(vscode) gid=1000(vscode) groups=1000(vscode),999(nvm)
+v22.23.5
+host view of workspace files:
+proj/created-in-container owner=dev(1000)
+  proj/created-by-exec owner=dev(1000)
+--- rootless Podman (--docker-path podman)
+
+up_exit=0
+"outcome":"success"
+  (took 100s)
+uid=1000(vscode) gid=1000(vscode) groups=1000(vscode),999(nvm)
+v22.23.5
+host view of workspace files:
+proj/created-in-container owner=dev(1000)
+  proj/created-by-exec owner=dev(1000)

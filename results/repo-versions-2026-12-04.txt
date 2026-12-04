@@ -1,0 +1,154 @@
+=== registry.fedoraproject.org/fedora:45 (2026-12-04T12:30:05Z)
+distrobox 1.8.2.6-1.fc45 updates
+docker-buildx 0.39.1-1.fc45 updates
+docker-cli 29.10.1-1.fc45 updates
+docker-compose 5.8.0-1.fc45 updates
+docker-compose-switch 1.0.5-11.fc45 fedora
+moby-engine 29.10.1-1.fc45 updates
+podman 5:6.2.1-1.fc45 updates
+podman-compose 1.6.0-2.fc45 fedora
+podman-docker 5:6.2.1-1.fc45 updates
+toolbox 0.4-1.fc45 updates
+PRETTY_NAME="Fedora Linux 45 (Container Image)"
+
+=== registry.fedoraproject.org/fedora:44 (2026-12-04T12:30:39Z)
+Unable to find image 'registry.fedoraproject.org/fedora:44' locally
+44: Pulling from fedora
+f8b379d89bf7: Pulling fs layer
+f8b379d89bf7: Download complete
+f8b379d89bf7: Pull complete
+Digest: sha256:2009bed0eea039875805c29710f9cdfb89bbd1bc68c2d7970ef12ffb0e85d0a4
+Status: Downloaded newer image for registry.fedoraproject.org/fedora:44
+distrobox 1.8.2.5-1.fc44 updates
+docker-buildx 0.39.1-1.fc44 updates
+docker-cli 29.10.1-1.fc44 updates
+docker-compose 5.8.0-1.fc44 updates
+docker-compose-switch 1.0.5-10.fc44 fedora
+moby-engine 29.10.1-1.fc44 updates
+podman 5:5.8.9-1.fc44 updates
+podman-compose 1.6.0-1.fc44 updates
+podman-docker 5:5.8.9-1.fc44 updates
+toolbox 0.3-4.fc44 fedora
+PRETTY_NAME="Fedora Linux 44 (Container Image)"
+
+=== ubuntu:26.04 (2026-12-04T12:30:59Z)
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+podman 5.7.0+ds2-3build1 resolute/universe
+podman-docker 5.7.0+ds2-3build1 resolute/universe
+podman-compose 1.5.0-2 resolute/universe
+docker.io 29.1.3-0ubuntu4.1 updates/universe
+docker-compose (none) 
+docker-compose-v2 2.40.3+ds1-0ubuntu1 resolute/universe
+docker-buildx 0.30.1-0ubuntu1 resolute/universe
+docker-cli (none) 
+containerd 2.2.2-0ubuntu1.2 updates/main
+distrobox 1.8.2.4-1 resolute/universe
+podman-toolbox 0.0.99.4-2build1 resolute/universe
+Components: main universe restricted multiverse
+Components: main universe restricted multiverse
+
+=== ubuntu:26.10 (2026-12-04T12:31:12Z)
+PRETTY_NAME="Ubuntu 26.10"
+podman 5.8.6+ds1-2 stonking/universe
+podman-docker 5.8.6+ds1-2 stonking/universe
+podman-compose 1.6.0-1 stonking/universe
+docker.io 29.7.2-0ubuntu1 stonking/main
+docker-compose (none) 
+docker-compose-v2 2.40.3+ds2-0ubuntu2 stonking/universe
+docker-buildx 0.36.1-0ubuntu1 stonking/universe
+docker-cli (none) 
+containerd 2.3.4+dfsg1-0ubuntu2 stonking/main
+distrobox 1.8.2.5-1 stonking/universe
+podman-toolbox 0.0.99.4-2build1 stonking/universe
+Components: main universe restricted multiverse
+Components: main universe restricted multiverse
+
+=== debian:13 (2026-12-04T12:31:24Z)
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+podman 5.4.2+ds1-2+b2 trixie/main
+podman-docker 5.4.2+ds1-2+b2 trixie/main
+podman-compose 1.3.0-1 trixie/main
+docker.io 26.1.5+dfsg1-9+deb13u1+b1 trixie/main
+docker-compose 2.26.1-4 trixie/main
+docker-compose-v2  
+docker-buildx 0.13.1+ds1-3 trixie/main
+docker-cli 26.1.5+dfsg1-9+deb13u1+b1 trixie/main
+containerd 1.7.24~ds1-6+deb13u1 trixie/main
+distrobox 1.8.1.2-1 trixie/main
+podman-toolbox 0.0.99.4-2 trixie/main
+Components: main
+Components: main
+
+=== opensuse/tumbleweed (2026-12-04T12:31:34Z)
+PRETTY_NAME="openSUSE Tumbleweed"
+   | bumblebee-status-module-docker-ps       | package | 2.1.5-4.6                   | noarch | openSUSE-Tumbleweed-Oss
+   | cockpit-podman                          | package | 129-1.1                     | noarch | openSUSE-Tumbleweed-Oss
+   | distrobox                               | package | 1.8.2.5-4.1                 | noarch | openSUSE-Tumbleweed-Oss
+   | distrobox-bash-completion               | package | 1.8.2.5-4.1                 | noarch | openSUSE-Tumbleweed-Oss
+   | distrobox-branding-openSUSE             | package | 1.8.2.5-4.1                 | noarch | openSUSE-Tumbleweed-Oss
+   | docker                                  | package | 29.9.2_ce-43.1              | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-bash-completion                  | package | 29.9.2_ce-43.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-bench-security                   | package | 1.6.1-1.4                   | noarch | openSUSE-Tumbleweed-Oss
+   | docker-buildx                           | package | 0.38.1-43.1                 | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-compose                          | package | 5.8.1-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-compose-switch                   | package | 1.0.5-2.7                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-credential-secretservice         | package | 0.9.8-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-fish-completion                  | package | 29.9.2_ce-43.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-lock                             | package | 0.8.10-1.21                 | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-rootless-extras                  | package | 29.9.2_ce-43.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-stable                           | package | 24.0.9_ce-20.1              | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-stable-bash-completion           | package | 24.0.9_ce-20.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-stable-buildx                    | package | 0.25.0-20.1                 | x86_64 | openSUSE-Tumbleweed-Oss
+   | docker-stable-fish-completion           | package | 24.0.9_ce-20.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-stable-rootless-extras           | package | 24.0.9_ce-20.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-stable-zsh-completion            | package | 24.0.9_ce-20.1              | noarch | openSUSE-Tumbleweed-Oss
+   | docker-zsh-completion                   | package | 29.9.2_ce-43.1              | noarch | openSUSE-Tumbleweed-Oss
+   | flake-pilot-podman                      | package | 3.2.19-1.1                  | x86_64 | openSUSE-Tumbleweed-Oss
+   | kdocker                                 | package | 6.2-1.9                     | x86_64 | openSUSE-Tumbleweed-Oss
+   | liblttoolbox3                           | package | 3.8.3-1.3                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | lttoolbox                               | package | 3.8.3-1.3                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | lttoolbox-devel                         | package | 3.8.3-1.3                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | obs-service-docker_label_helper         | package | 0.0-7.5                     | noarch | openSUSE-Tumbleweed-Oss
+v  | openSUSE-release-appliance-docker       | package | 20261202-4433.1             | x86_64 | openSUSE-Tumbleweed-Oss
+   | openSUSE-release-tools-docker-publisher | package | 20261103.4d61b3c3-1.1       | noarch | openSUSE-Tumbleweed-Oss
+   | ovn-docker                              | package | 26.03.2-38.1                | noarch | openSUSE-Tumbleweed-Oss
+   | patterns-containers-runtime_docker      | package | 5.1-10.2                    | x86_64 | openSUSE-Tumbleweed-Oss
+   | patterns-containers-runtime_podman      | package | 5.1-10.2                    | x86_64 | openSUSE-Tumbleweed-Oss
+   | pcp-pmda-docker                         | package | 6.3.8-5.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | podman                                  | package | 6.2.0-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | podman-docker                           | package | 6.2.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+   | podman-remote                           | package | 6.2.0-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | podmansh                                | package | 6.2.0-1.1                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | python313-docker                        | package | 7.2.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+   | python313-podman                        | package | 5.8.0-1.3                   | noarch | openSUSE-Tumbleweed-Oss
+   | python313-podman-compose                | package | 1.6.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+   | python313-psychtoolbox                  | package | 3.0.22.2-1.2                | x86_64 | openSUSE-Tumbleweed-Oss
+   | python313-pytest-docker                 | package | 3.2.5-1.4                   | noarch | openSUSE-Tumbleweed-Oss
+   | python314-docker                        | package | 7.2.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+   | python314-podman                        | package | 5.8.0-1.3                   | noarch | openSUSE-Tumbleweed-Oss
+   | python314-podman-compose                | package | 1.6.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+   | python314-psychtoolbox                  | package | 3.0.22.2-1.2                | x86_64 | openSUSE-Tumbleweed-Oss
+   | python314-pytest-docker                 | package | 3.2.5-1.4                   | noarch | openSUSE-Tumbleweed-Oss
+   | ruby4.0-rubygem-docker-api              | package | 2.4.0-1.8                   | x86_64 | openSUSE-Tumbleweed-Oss
+   | texlive-etoolbox                        | package | 2026.226.2.5msvn77682-59.2  | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-etoolbox-de                     | package | 2026.226.1svn21906-59.2     | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-etoolbox-doc                    | package | 2026.226.2.5msvn77682-59.2  | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-etoolbox-generic                | package | 2026.226.2.5ksvn68513-59.2  | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-etoolbox-generic-doc            | package | 2026.226.2.5ksvn68513-59.2  | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-pdftoolbox                      | package | 2026.226.0.0.2svn74832-58.2 | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-pdftoolbox-doc                  | package | 2026.226.0.0.2svn74832-58.2 | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-toolbox                         | package | 2026.226.5.1svn32260-59.2   | noarch | openSUSE-Tumbleweed-Oss
+   | texlive-toolbox-doc                     | package | 2026.226.5.1svn32260-59.2   | noarch | openSUSE-Tumbleweed-Oss
+   | toolbox                                 | package | 2.4+git20260421.7c75c12-1.2 | noarch | openSUSE-Tumbleweed-Oss
+   | x11docker                               | package | 7.8.0-1.1                   | noarch | openSUSE-Tumbleweed-Oss
+
+=== archlinux (2026-12-04T12:35:23Z)
+podman 6.2.1-1 extra
+podman-docker 6.2.1-1 extra
+podman-compose 1.6.0-1 extra
+docker 1:29.10.1-1 extra
+docker-compose 5.8.1-1 extra
+docker-buildx 0.39.1-1 extra
+distrobox 1.8.2.6-1 extra
+toolbox 0.4-1 extra
+
