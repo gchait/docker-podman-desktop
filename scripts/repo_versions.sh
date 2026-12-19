@@ -1,8 +1,15 @@
 #!/bin/bash
 # Query each distribution's own repositories for container engine packages.
+# shellcheck disable=SC2016 # single-quoted scripts run in the container's shell
 out=$(cd "$(dirname "$0")/.." && pwd)/results/repo-versions-$(date -u +%F).txt
 : > "$out"
-run() { echo "=== $1 ($(date -u +%FT%TZ))" >> "$out"; timeout 900 docker run --rm "$1" bash -c "$2" >> "$out" 2>&1; echo >> "$out"; }
+run() {
+  {
+    echo "=== $1 ($(date -u +%FT%TZ))"
+    timeout 900 docker run --rm "$1" bash -c "$2" 2>&1
+    echo
+  } >> "$out"
+}
 F='dnf -q makecache >/dev/null 2>&1; dnf repoquery -q --latest-limit 1 --qf "%{name} %{evr} %{repoid}\n" podman podman-docker podman-compose moby-engine docker-cli docker-compose docker-compose-switch docker-buildx toolbox distrobox 2>/dev/null; cat /etc/os-release | grep ^PRETTY'
 run registry.fedoraproject.org/fedora:45 "$F"
 run registry.fedoraproject.org/fedora:44 "$F"

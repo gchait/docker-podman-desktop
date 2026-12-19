@@ -16,7 +16,8 @@ services:
         condition: service_healthy
     secrets:
       - token
-    command: ["sh", "-c", "echo PING=$$(redis-cli -h db ping 2>&1); echo SECRET=$$(cat /run/secrets/token); sleep infinity"]
+    command:
+      ["sh", "-c", "echo PING=$$(redis-cli -h db ping 2>&1); echo SECRET=$$(cat /run/secrets/token); sleep infinity"]
   debugtool:
     image: docker.io/library/alpine:3.20
     profiles: ["debug"]

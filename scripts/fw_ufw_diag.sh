@@ -1,8 +1,9 @@
 #!/bin/bash
 # ufw with incoming denied inside a disposable Ubuntu sandbox; probe published ports from a sibling container.
+# shellcheck disable=SC2016 # single-quoted scripts run in the container's shell
 img=${1:-ubuntu:26.04}
 name=fw-ufw-$$
-docker run -d --rm --name $name --privileged -v /var/lib/docker -v /var/lib/containers -v /home $img sleep infinity >/dev/null
+docker run -d --rm --name $name --privileged -v /var/lib/docker -v /var/lib/containers -v /home "$img" sleep infinity > /dev/null
 x() { docker exec $name bash -c "$1"; }
 x 'export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null; apt-get -qq install -y ufw docker.io podman python3 uidmap >/dev/null 2>&1; grep ^PRETTY /etc/os-release; dpkg-query -W ufw docker.io podman; echo "ufw.conf as packaged: $(grep ^ENABLED /etc/ufw/ufw.conf)"'
 x 'useradd -m dev'
@@ -17,4 +18,4 @@ probe
 x 'echo "netavark firewall driver: $(podman info -f {{.Host.NetworkBackendInfo.FirewallDriver}} 2>/dev/null)"; echo "iptables FORWARD policy: $(iptables -S FORWARD | head -1)"; nft list ruleset | grep -cE "table inet netavark" | sed "s/^/netavark nft tables: /"; ufw status verbose | grep Default'
 x 'ufw default allow routed >/dev/null; ufw reload >/dev/null; echo "--- after ufw default allow routed: $(iptables -S FORWARD | head -1)"'
 probe
-docker stop -t 1 $name >/dev/null
+docker stop -t 1 $name > /dev/null

@@ -1,8 +1,9 @@
 #!/bin/bash
 # firewalld inside a disposable Fedora sandbox, zone given as $1; probe published ports from a sibling container.
+# shellcheck disable=SC2016 # single-quoted scripts run in the container's shell
 zone=${1:-public}
 name=fw-fwd-$$
-docker run -d --rm --name $name --privileged -v /var/lib/docker -v /var/lib/containers -v /home registry.fedoraproject.org/fedora:45 sleep infinity >/dev/null
+docker run -d --rm --name $name --privileged -v /var/lib/docker -v /var/lib/containers -v /home registry.fedoraproject.org/fedora:45 sleep infinity > /dev/null
 x() { docker exec $name bash -c "$1"; }
 x 'dnf -yq install firewalld moby-engine podman python3 dbus-daemon >/dev/null 2>&1; rpm -q firewalld moby-engine podman'
 x 'setcap cap_setuid+ep /usr/bin/newuidmap; setcap cap_setgid+ep /usr/bin/newgidmap; useradd -m dev'
@@ -20,4 +21,4 @@ x 'firewall-cmd -q --zone=trusted --remove-source=10.88.0.0/16; echo "--- after 
 probe
 x 'echo "podman bridge zone: $(firewall-cmd --get-zone-of-interface=podman0 2>&1)"; firewall-cmd -q --zone=public --remove-forward; echo "--- after removing <forward/> from the public zone"'
 probe
-docker stop -t 1 $name >/dev/null
+docker stop -t 1 $name > /dev/null
