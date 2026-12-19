@@ -15,7 +15,9 @@ Build the sandbox images first with `docker build -t dpd-fedora45 sandbox/fedora
 `docker build -t dpd-ubuntu2604 sandbox/ubuntu2604`. The VM scripts need QEMU, `sudo` for `/dev/kvm`, and a gitignored
 `vm/` folder holding:
 
-- `vm/keys/id_ed25519`: `ssh-keygen -q -t ed25519 -N '' -f vm/keys/id_ed25519`
-- `vm/images/`: `Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2` from
-  download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/x86_64/images/ and `resolute-server-cloudimg-amd64.img`
-  from cloud-images.ubuntu.com/resolute/current/, each checked against the published checksum file.
+- `vm/keys/id_ed25519`, a key pair from `ssh-keygen -q -t ed25519 -N '' -f vm/keys/id_ed25519`.
+- `vm/images/Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2` from
+  [Fedora's cloud images](https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/x86_64/images/) and
+  `vm/images/resolute-server-cloudimg-amd64.img` from
+  [Ubuntu's cloud images](https://cloud-images.ubuntu.com/resolute/current/), each checked against its published
+  checksum file.
