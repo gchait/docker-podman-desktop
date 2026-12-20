@@ -5,44 +5,12 @@ installing and starting Docker (which may set the iptables FORWARD policy to DRO
 Usage: vm_rootful_podman.py fedora|ubuntu
 """
 
-import subprocess
 import sys
 import time
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-from vm import ROOT, VM
+from vm import FEDORA_WORKSTATION, IMAGES, NGINX, VM
 
 distro = sys.argv[1]
-image = (
-    ROOT
-    / "images"
-    / {
-        "fedora": "Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2",
-        "ubuntu": "resolute-server-cloudimg-amd64.img",
-    }[distro]
-)
-NGINX = "docker.io/library/nginx:alpine"
-
-
-def probe(vm):
-    code = subprocess.run(
-        [
-            "curl",
-            "-s",
-            "-m",
-            "5",
-            "-o",
-            "/dev/null",
-            "-w",
-            "%{http_code}",
-            f"http://127.0.0.1:{vm.forwards[8002]}/",
-        ],
-        check=False,
-        capture_output=True,
-        text=True,
-    ).stdout
-    return "REACHABLE" if code == "200" else "blocked"
 
 
 def state(vm):
@@ -52,13 +20,12 @@ def state(vm):
     )
 
 
-with VM(f"rootful-{distro}", image, forwards=[8002]) as vm:
+with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
     if distro == "fedora":
         print(
             vm.root(
-                "dnf -y -q swap fedora-release-identity-cloud fedora-release-identity-workstation >/dev/null 2>&1; "
-                "dnf -y -q install fedora-release-workstation >/dev/null 2>&1; "
-                "dnf -y -q --refresh install firewalld podman iptables-nft >/dev/null 2>&1; "
+                FEDORA_WORKSTATION
+                + "dnf -y -q --refresh install firewalld podman iptables-nft >/dev/null 2>&1; "
                 "rpm -q podman netavark firewalld; systemctl enable --now firewalld"
             ),
             flush=True,
@@ -109,6 +76,6 @@ with VM(f"rootful-{distro}", image, forwards=[8002]) as vm:
             vm.root(cmd)
             time.sleep(2)
             print(
-                f"{phase}, {label}: rootful Podman {probe(vm)}   [{state(vm)}]",
+                f"{phase}, {label}: rootful Podman {vm.probe(8002)}   [{state(vm)}]",
                 flush=True,
             )

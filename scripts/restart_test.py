@@ -5,24 +5,11 @@ rootless Podman restart policy, and a rootless Quadlet unit. Uses only what the 
 Usage: restart_test.py SANDBOX_IMAGE
 """
 
-import subprocess
 import sys
 import time
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+from quadlet import install_unit
 from sandbox import Sandbox
-
-QUADLET = """[Container]
-Image=docker.io/library/alpine:3.20
-Exec=sleep infinity
-
-[Service]
-Restart=always
-
-[Install]
-WantedBy=default.target
-"""
 
 
 def states(sb):
@@ -65,12 +52,7 @@ with Sandbox(sys.argv[1]) as sb:
     sb.dev(
         "podman run -d -q --name p-always --restart always docker.io/library/alpine:3.20 sleep infinity >/dev/null"
     )
-    sb.dev(
-        "mkdir -p ~/.config/containers/systemd && cat > ~/.config/containers/systemd/q.container <<'EOF'\n"
-        + QUADLET
-        + "EOF\n"
-        "systemctl --user daemon-reload && systemctl --user start q.service"
-    )
+    sb.dev(install_unit(service="Restart=always"))
     time.sleep(5)
     print("--- started\n" + states(sb))
 
@@ -86,15 +68,6 @@ with Sandbox(sys.argv[1]) as sb:
     print(states(sb))
 
     print("--- reboot: restart the sandbox, start nothing by hand, wait 30s after boot")
-    subprocess.run(
-        ["docker", "restart", "-t", "5", sb.name], check=True, capture_output=True
-    )
-    for _ in range(60):
-        if sb.root("systemctl is-system-running 2>/dev/null") in (
-            "running",
-            "degraded",
-        ):
-            break
-        time.sleep(1)
+    sb.reboot()
     time.sleep(30)
     print(states(sb))

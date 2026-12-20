@@ -35,16 +35,25 @@ class Sandbox:
         for src, dst in mounts:
             args += ["-v", f"{src}:{dst}:ro"]
         subprocess.run(args + [image], check=True, capture_output=True)
-        for _ in range(60):
-            state = self.root("systemctl is-system-running 2>/dev/null")
-            if state in ("running", "degraded"):
-                break
-            time.sleep(1)
+        self.wait_booted()
         # A real desktop has no container marker; tools such as Testcontainers change behavior when they see one.
         self.root(
             "unlink /.dockerenv; systemctl start docker.service; systemctl start user@$(id -u dev).service"
         )
         self.uid = self.root("id -u dev")
+
+    def wait_booted(self):
+        for _ in range(60):
+            state = self.root("systemctl is-system-running 2>/dev/null")
+            if state in ("running", "degraded"):
+                break
+            time.sleep(1)
+
+    def reboot(self):
+        subprocess.run(
+            ["docker", "restart", "-t", "5", self.name], check=True, capture_output=True
+        )
+        self.wait_booted()
 
     def root(self, script):
         r = subprocess.run(

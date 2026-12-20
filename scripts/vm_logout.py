@@ -2,18 +2,12 @@
 """Fedora 45 VM: do rootless containers (a Quadlet unit and a plain `podman run -d`) keep running after the user's
 last session ends, with and without lingering? Observed as root from another account."""
 
-import sys
 import time
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-from vm import ROOT, VM
+from quadlet import install_unit
+from vm import IMAGES, VM
 
-QUADLET = "[Container]\nImage=docker.io/library/alpine:3.20\nExec=sleep 1001\n\n[Install]\nWantedBy=default.target\n"
-
-with VM(
-    "logout-fedora", ROOT / "images/Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2"
-) as vm:
+with VM("logout-fedora", IMAGES["fedora"]) as vm:
     print(
         vm.root(
             "dnf -y -q --refresh install podman >/dev/null 2>&1; rpm -q podman systemd; "
@@ -26,10 +20,8 @@ with VM(
         vm.root(f"loginctl {linger}-linger dev")
         vm.run(
             "dev",
-            "mkdir -p ~/.config/containers/systemd && cat > ~/.config/containers/systemd/q.container <<'EOF'\n"
-            + QUADLET
-            + "EOF\nsystemctl --user daemon-reload && systemctl --user restart q.service; "
-            "podman rm -f adhoc >/dev/null 2>&1; podman run -d -q --name adhoc docker.io/library/alpine:3.20 sleep 1002 >/dev/null",
+            install_unit("sleep 1001")
+            + "; podman rm -f adhoc >/dev/null 2>&1; podman run -d -q --name adhoc docker.io/library/alpine:3.20 sleep 1002 >/dev/null",
         )
         time.sleep(3)
         print(

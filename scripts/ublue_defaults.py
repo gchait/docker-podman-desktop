@@ -2,10 +2,6 @@
 """What Universal Blue images preinstall. Pulled with Podman inside a sandbox, because the host's Docker 26.1.5
 panics decoding their zstd layers."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
 from sandbox import Sandbox
 
 IMAGES = [

@@ -5,23 +5,13 @@ service, and what comes back after a reboot with and without lingering, using re
 Usage: vm_tests.py fedora|ubuntu
 """
 
-import subprocess
 import sys
 import time
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-from vm import ROOT, VM
+from quadlet import install_unit
+from vm import FEDORA_WORKSTATION, IMAGES, NGINX, VM
 
 distro = sys.argv[1]
-image = (
-    ROOT
-    / "images"
-    / {
-        "fedora": "Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2",
-        "ubuntu": "resolute-server-cloudimg-amd64.img",
-    }[distro]
-)
 PORTS = {
     8000: "host process",
     8001: "Docker",
@@ -29,8 +19,6 @@ PORTS = {
     8003: "rootless Podman",
     1024: "rootless Podman on 1024",
 }
-NGINX = "docker.io/library/nginx:alpine"
-QUADLET = "[Container]\nImage=docker.io/library/alpine:3.20\nExec=sleep infinity\n\n[Service]\nRestart=always\n\n[Install]\nWantedBy=default.target\n"
 
 
 def say(*a):
@@ -40,23 +28,7 @@ def say(*a):
 def probe(vm, label):
     say(f"--- probes: {label}")
     for g, name in PORTS.items():
-        h = vm.forwards[g]
-        code = subprocess.run(
-            [
-                "curl",
-                "-s",
-                "-m",
-                "5",
-                "-o",
-                "/dev/null",
-                "-w",
-                "%{http_code}",
-                f"http://127.0.0.1:{h}/",
-            ],
-            check=False,
-            capture_output=True,
-            text=True,
-        ).stdout
+        code = vm.http_code(g)
         say(f"  {g} {name}: {'REACHABLE' if code == '200' else 'blocked'} ({code})")
 
 
@@ -75,14 +47,9 @@ def dev_state(vm):
     )
 
 
-with VM(f"tests-{distro}", image, forwards=list(PORTS)) as vm:
+with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
     if distro == "fedora":
-        say(
-            vm.root(
-                "dnf -y -q swap fedora-release-identity-cloud fedora-release-identity-workstation >/dev/null 2>&1; "
-                "dnf -y -q install fedora-release-workstation >/dev/null 2>&1; grep ^VARIANT_ID /etc/os-release"
-            )
-        )
+        say(vm.root(FEDORA_WORKSTATION + "grep ^VARIANT_ID /etc/os-release"))
         say(
             vm.root(
                 "dnf -y -q install firewalld moby-engine docker-compose podman python3 >/dev/null 2>&1; "
@@ -171,9 +138,7 @@ with VM(f"tests-{distro}", image, forwards=list(PORTS)) as vm:
     vm.run(
         "dev",
         "podman run -d -q --name p-always --restart always docker.io/library/alpine:3.20 sleep infinity >/dev/null; "
-        "mkdir -p ~/.config/containers/systemd && cat > ~/.config/containers/systemd/q.container <<'EOF'\n"
-        + QUADLET
-        + "EOF\nsystemctl --user daemon-reload && systemctl --user start q.service",
+        + install_unit(service="Restart=always"),
     )
     say("--- before reboot\n" + dev_state(vm))
     for linger in ("disable", "enable"):

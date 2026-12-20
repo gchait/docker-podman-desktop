@@ -1,8 +1,8 @@
 """Boot a disposable QEMU/KVM VM from a cloud image (overlay disk, cloud-init over HTTP) and run commands over ssh.
 
-Users: 'op' (passwordless sudo; Ubuntu reserves the name admin) and 'dev' (no sudo), both with keys from vm/keys. Guest ports listed in
-`forwards` are reachable on 127.0.0.1:<host port> through QEMU's user-mode network, so probes arrive on the guest's
-external interface like traffic from another machine.
+Users: 'op' (passwordless sudo; Ubuntu reserves the name admin) and 'dev' (no sudo), both with keys from vm/keys. Guest
+ports listed in `forwards` are reachable on 127.0.0.1:<host port> through QEMU's user-mode network, so probes arrive on
+the guest's external interface like traffic from another machine.
 """
 
 import http.server
@@ -15,6 +15,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "vm"
 KEY = ROOT / "keys/id_ed25519"
+SSH_OPTIONS = [
+    "-q",
+    "-i",
+    str(KEY),
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "-o",
+    "BatchMode=yes",
+]
+
+IMAGES = {
+    "fedora": ROOT / "images/Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2",
+    "ubuntu": ROOT / "images/resolute-server-cloudimg-amd64.img",
+}
+NGINX = "docker.io/library/nginx:alpine"
+
+# Turns Fedora's cloud image into Workstation, which brings its firewalld zone.
+FEDORA_WORKSTATION = (
+    "dnf -y -q swap fedora-release-identity-cloud fedora-release-identity-workstation >/dev/null 2>&1; "
+    "dnf -y -q install fedora-release-workstation >/dev/null 2>&1; "
+)
 
 USER_DATA = """#cloud-config
 users:
@@ -125,19 +148,11 @@ class VM:
     def run(self, user, script, check_timeout=None):
         cmd = [
             "ssh",
-            "-q",
-            "-i",
-            str(KEY),
+            *SSH_OPTIONS,
             "-p",
             str(self.ssh_port),
             "-o",
-            "StrictHostKeyChecking=no",
-            "-o",
-            "UserKnownHostsFile=/dev/null",
-            "-o",
             "ConnectTimeout=10",
-            "-o",
-            "BatchMode=yes",
             f"{user}@127.0.0.1",
             "bash -lc " + shlex.quote(script),
         ]
@@ -157,6 +172,19 @@ class VM:
 
     def root(self, script):
         return self.run("op", "sudo bash -c " + shlex.quote(script))
+
+    def http_code(self, port):
+        """The status code a forwarded guest port returns to the host, or 000 without an answer."""
+        url = f"http://127.0.0.1:{self.forwards[port]}/"
+        return subprocess.run(
+            ["curl", "-s", "-m", "5", "-o", "/dev/null", "-w", "%{http_code}", url],
+            check=False,
+            capture_output=True,
+            text=True,
+        ).stdout
+
+    def probe(self, port):
+        return "REACHABLE" if self.http_code(port) == "200" else "blocked"
 
     def reboot(self):
         """Reboot from inside, then wait for ssh. Returns without logging anyone in except the admin probe."""

@@ -3,18 +3,14 @@
 configuration, with DOCKER_HOST, and with DOCKER_HOST plus Ryuk disabled."""
 
 import subprocess
-import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
-from vm import KEY, ROOT, VM
+from vm import IMAGES, SSH_OPTIONS, VM
 
 fixture = Path(__file__).resolve().parent.parent / "fixtures/testcontainers"
 
-with VM(
-    "tc-fedora", ROOT / "images/Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2"
-) as vm:
+with VM("tc-fedora", IMAGES["fedora"]) as vm:
     print(
         vm.root(
             "dnf -y -q --refresh install moby-engine podman maven >/dev/null 2>&1; rpm -q moby-engine podman maven; "
@@ -25,16 +21,10 @@ with VM(
     subprocess.run(
         [
             "scp",
-            "-q",
+            *SSH_OPTIONS,
             "-r",
-            "-i",
-            str(KEY),
             "-P",
             str(vm.ssh_port),
-            "-o",
-            "StrictHostKeyChecking=no",
-            "-o",
-            "UserKnownHostsFile=/dev/null",
             str(fixture),
             "dev@127.0.0.1:proj",
         ],
@@ -75,14 +65,15 @@ with VM(
         print(f"--- {label}", flush=True)
         if prep:
             vm.run("op" if prep.startswith("sudo") else "dev", prep)
-        print(
-            "  docker.socket: "
-            + vm.run(
-                "op",
-                "systemctl is-enabled docker.socket; systemctl is-active docker.socket | head -1",
-            ),
-            flush=True,
-        ) if "docker" in label.lower() else None
+        if "docker" in label.lower():
+            print(
+                "  docker.socket: "
+                + vm.run(
+                    "op",
+                    "systemctl is-enabled docker.socket; systemctl is-active docker.socket | head -1",
+                ),
+                flush=True,
+            )
         t = time.time()
         print(
             vm.run(
