@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Desktop-behavior tests that need a real machine: low ports for rootless Podman, the host firewall as an installed
-service, and what comes back after a reboot with and without lingering, using real ssh logins.
+"""Desktop-behavior tests that need a real machine: low ports for rootless Podman, the
+host firewall as an installed service, and what comes back after a reboot with and
+without lingering, using real ssh logins.
 
 Usage: vm_tests.py fedora|ubuntu
 """
@@ -33,7 +34,8 @@ def probe(vm, label):
 
 
 def dev_state(vm):
-    """Observe dev's services without logging dev in: as root, from outside dev's session."""
+    """Observe dev's services without logging dev in: as root, from outside dev's
+    session."""
     uid = vm.root("id -u dev")
     return (
         "  docker.service before any docker call: "
@@ -52,34 +54,38 @@ with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
         say(vm.root(FEDORA_WORKSTATION + "grep ^VARIANT_ID /etc/os-release"))
         say(
             vm.root(
-                "dnf -y -q install firewalld moby-engine docker-compose podman python3 >/dev/null 2>&1; "
-                "rpm -q firewalld moby-engine podman; "
-                "echo firewalld enabled as installed: $(systemctl is-enabled firewalld); "
-                "echo firewalld.conf: $(readlink /etc/firewalld/firewalld.conf)"
+                "dnf -y -q install firewalld moby-engine docker-compose podman python3"
+                " >/dev/null 2>&1; rpm -q firewalld moby-engine podman; echo firewalld"
+                " enabled as installed: $(systemctl is-enabled firewalld); echo"
+                " firewalld.conf: $(readlink /etc/firewalld/firewalld.conf)"
             )
         )
         vm.root("systemctl enable --now firewalld")
         say(
             vm.root(
-                "echo default zone: $(firewall-cmd --get-default-zone); firewall-cmd --list-ports"
+                "echo default zone: $(firewall-cmd --get-default-zone); firewall-cmd"
+                " --list-ports"
             )
         )
     else:
         say(
             vm.root(
-                "export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null; "
-                "apt-get -qq install -y docker.io podman ufw >/dev/null 2>&1; "
-                "dpkg-query -W docker.io podman ufw; echo ufw as installed: $(ufw status | head -1)"
+                "export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null;"
+                " apt-get -qq install -y docker.io podman ufw >/dev/null 2>&1;"
+                " dpkg-query -W docker.io podman ufw; echo ufw as installed: $(ufw"
+                " status | head -1)"
             )
         )
         vm.root(
-            "ufw default deny incoming >/dev/null; ufw allow 22/tcp >/dev/null; ufw --force enable >/dev/null"
+            "ufw default deny incoming >/dev/null; ufw allow 22/tcp >/dev/null; ufw"
+            " --force enable >/dev/null"
         )
         say(vm.root("ufw status verbose | grep -E '^(Status|Default)'"))
     say(
         vm.root(
-            "grep ^PRETTY /etc/os-release; uname -r; "
-            "for u in docker.service docker.socket; do printf '%s=%s ' $u $(systemctl is-enabled $u); done; echo"
+            "grep ^PRETTY /etc/os-release; uname -r; for u in docker.service"
+            " docker.socket; do printf '%s=%s ' $u $(systemctl is-enabled $u); done;"
+            " echo"
         )
     )
     say(
@@ -87,7 +93,8 @@ with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
         + vm.root("sysctl -n net.ipv4.ip_unprivileged_port_start")
     )
 
-    # Ports. dev is logged in over ssh for these commands; linger keeps the containers after the session ends.
+    # Ports. dev is logged in over ssh for these commands; linger keeps the containers
+    # after the session ends.
     vm.root("loginctl enable-linger dev; systemctl start docker.service")
     vm.root("systemd-run --unit=probe-http python3 -m http.server 8000 >/dev/null 2>&1")
     vm.root(f"docker run -d -q --name d-web -p 8001:80 {NGINX} >/dev/null")
@@ -98,14 +105,16 @@ with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
     )
     vm.run(
         "dev",
-        f"podman rm -f low >/dev/null 2>&1; podman run -d -q --name r-web -p 8003:80 {NGINX} >/dev/null; "
-        f"podman run -d -q --name r-1024 -p 1024:80 {NGINX} >/dev/null",
+        "podman rm -f low >/dev/null 2>&1; podman run -d -q --name r-web -p 8003:80"
+        f" {NGINX} >/dev/null; podman run -d -q --name r-1024 -p 1024:80 {NGINX}"
+        " >/dev/null",
     )
     time.sleep(5)
     say(
         "local check from inside: "
         + vm.root(
-            "for p in 8000 8001 8002 8003 1024; do printf '%s=%s ' $p $(curl -s -m3 -o /dev/null -w %{http_code} http://127.0.0.1:$p/); done"
+            "for p in 8000 8001 8002 8003 1024; do printf '%s=%s ' $p $(curl -s -m3 -o"
+            " /dev/null -w %{http_code} http://127.0.0.1:$p/); done"
         )
     )
     if distro == "fedora":
@@ -117,7 +126,8 @@ with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
         probe(vm, "firewalld public zone")
         say(
             vm.root(
-                "firewall-cmd --get-active-zones | tr '\\n' ' '; echo; nft list chain inet firewalld filter_FORWARD 2>&1 | head -30"
+                "firewall-cmd --get-active-zones | tr '\\n' ' '; echo; nft list chain"
+                " inet firewalld filter_FORWARD 2>&1 | head -30"
             )
         )
         vm.root("firewall-cmd -q --set-default-zone=FedoraWorkstation")
@@ -127,17 +137,20 @@ with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
         probe(vm, "control: ufw off")
         vm.root("ufw --force enable >/dev/null")
     vm.root(
-        "docker rm -f d-web >/dev/null; podman rm -f p-web >/dev/null; systemctl stop probe-http"
+        "docker rm -f d-web >/dev/null; podman rm -f p-web >/dev/null; systemctl stop"
+        " probe-http"
     )
     vm.run("dev", "podman rm -af >/dev/null 2>&1")
 
     # Reboot behavior.
     vm.root(
-        "docker run -d -q --name d-unless --restart unless-stopped docker.io/library/alpine:3.20 sleep infinity >/dev/null"
+        "docker run -d -q --name d-unless --restart unless-stopped"
+        " docker.io/library/alpine:3.20 sleep infinity >/dev/null"
     )
     vm.run(
         "dev",
-        "podman run -d -q --name p-always --restart always docker.io/library/alpine:3.20 sleep infinity >/dev/null; "
+        "podman run -d -q --name p-always --restart always"
+        " docker.io/library/alpine:3.20 sleep infinity >/dev/null; "
         + install_unit(service="Restart=always"),
     )
     say("--- before reboot\n" + dev_state(vm))
@@ -150,7 +163,8 @@ with VM(f"tests-{distro}", IMAGES[distro], forwards=list(PORTS)) as vm:
             "  dev logs in over ssh; 20s later: "
             + vm.run(
                 "dev",
-                "sleep 20; printf 'q.service=%s ' $(systemctl --user is-active q.service); "
-                "podman ps -a --format '{{.Names}}={{.State}}' | tr '\\n' ' '",
+                "sleep 20; printf 'q.service=%s ' $(systemctl --user is-active"
+                " q.service); podman ps -a --format '{{.Names}}={{.State}}' | tr"
+                " '\\n' ' '",
             )
         )

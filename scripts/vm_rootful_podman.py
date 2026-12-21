@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Rootful Podman's published port vs the host firewall on a VM with no Docker installed, then the same after
-installing and starting Docker (which may set the iptables FORWARD policy to DROP).
+"""Rootful Podman's published port vs the host firewall on a VM with no Docker
+installed, then the same after installing and starting Docker (which may set the
+iptables FORWARD policy to DROP).
 
 Usage: vm_rootful_podman.py fedora|ubuntu
 """
@@ -25,8 +26,9 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
         print(
             vm.root(
                 FEDORA_WORKSTATION
-                + "dnf -y -q --refresh install firewalld podman iptables-nft >/dev/null 2>&1; "
-                "rpm -q podman netavark firewalld; systemctl enable --now firewalld"
+                + "dnf -y -q --refresh install firewalld podman iptables-nft >/dev/null"
+                " 2>&1; rpm -q podman netavark firewalld; systemctl enable --now"
+                " firewalld"
             ),
             flush=True,
         )
@@ -43,8 +45,9 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
     else:
         print(
             vm.root(
-                "export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null; "
-                "apt-get -qq install -y podman ufw >/dev/null 2>&1; dpkg-query -W podman netavark ufw"
+                "export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null;"
+                " apt-get -qq install -y podman ufw >/dev/null 2>&1; dpkg-query -W"
+                " podman netavark ufw"
             ),
             flush=True,
         )
@@ -52,13 +55,16 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
             (
                 "ufw on, deny incoming",
                 (
-                    "ufw default deny incoming >/dev/null; ufw allow 22/tcp >/dev/null; "
-                    "ufw --force enable >/dev/null"
+                    "ufw default deny incoming >/dev/null; ufw allow 22/tcp >/dev/null;"
+                    " ufw --force enable >/dev/null"
                 ),
             ),
             ("ufw off", "ufw --force disable >/dev/null"),
         ]
-        install_docker = "export DEBIAN_FRONTEND=noninteractive; apt-get -qq install -y docker.io >/dev/null 2>&1; systemctl start docker"
+        install_docker = (
+            "export DEBIAN_FRONTEND=noninteractive; apt-get -qq install -y docker.io"
+            " >/dev/null 2>&1; systemctl start docker"
+        )
     vm.root(f"podman run -d -q -p 8002:80 {NGINX} >/dev/null")
     time.sleep(4)
     print(

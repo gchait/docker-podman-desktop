@@ -1,8 +1,10 @@
-"""Boot a disposable QEMU/KVM VM from a cloud image (overlay disk, cloud-init over HTTP) and run commands over ssh.
+"""Boot a disposable QEMU/KVM VM from a cloud image (overlay disk, cloud-init over HTTP)
+and run commands over ssh.
 
-Users: 'op' (passwordless sudo; Ubuntu reserves the name admin) and 'dev' (no sudo), both with keys from vm/keys. Guest
-ports listed in `forwards` are reachable on 127.0.0.1:<host port> through QEMU's user-mode network, so probes arrive on
-the guest's external interface like traffic from another machine.
+Users: 'op' (passwordless sudo; Ubuntu reserves the name admin) and 'dev' (no sudo),
+both with keys from vm/keys. Guest ports listed in `forwards` are reachable on
+127.0.0.1:<host port> through QEMU's user-mode network, so probes arrive on the guest's
+external interface like traffic from another machine.
 """
 
 import http.server
@@ -35,8 +37,8 @@ IMAGES = {
 NGINX = "docker.io/library/nginx:alpine"
 
 FEDORA_WORKSTATION = (
-    "dnf -y -q swap fedora-release-identity-cloud fedora-release-identity-workstation >/dev/null 2>&1; "
-    "dnf -y -q install fedora-release-workstation >/dev/null 2>&1; "
+    "dnf -y -q swap fedora-release-identity-cloud fedora-release-identity-workstation"
+    " >/dev/null 2>&1; dnf -y -q install fedora-release-workstation >/dev/null 2>&1; "
 )
 
 USER_DATA = """#cloud-config
@@ -172,7 +174,8 @@ class VM:
         return self.run("op", "sudo bash -c " + shlex.quote(script))
 
     def http_code(self, port):
-        """The status code a forwarded guest port returns to the host, or 000 without an answer."""
+        """The status code a forwarded guest port returns to the host, or 000
+        without an answer."""
         url = f"http://127.0.0.1:{self.forwards[port]}/"
         return subprocess.run(
             ["curl", "-s", "-m", "5", "-o", "/dev/null", "-w", "%{http_code}", url],
@@ -185,7 +188,8 @@ class VM:
         return "REACHABLE" if self.http_code(port) == "200" else "blocked"
 
     def reboot(self):
-        """Reboot from inside, then wait for ssh. Returns without logging anyone in except the admin probe."""
+        """Reboot from inside, then wait for ssh. Returns without logging anyone in
+        except the admin probe."""
         self.run("op", "sudo systemctl reboot", check_timeout=10)
         time.sleep(15)
         self.wait_ssh()

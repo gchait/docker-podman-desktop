@@ -22,7 +22,8 @@ with Sandbox(sys.argv[1], mounts=[(fixture, "/fixture")]) as sb:
     )
     print(
         sb.dev(
-            "cp -r /fixture proj; systemctl --user start podman.socket; systemctl --user is-active podman.socket"
+            "cp -r /fixture proj; systemctl --user start podman.socket; systemctl"
+            " --user is-active podman.socket"
         )
     )
     sock = f"unix:///run/user/{sb.uid}/podman/podman.sock"
@@ -47,8 +48,8 @@ with Sandbox(sys.argv[1], mounts=[(fixture, "/fixture")]) as sb:
         print(sb.dev(p + f"{c} version 2>&1 | tail -1"))
         t = time.time()
         out = sb.dev(
-            p
-            + f"timeout 180 {c} up -d {wait} >/tmp/up.log 2>&1; echo up_exit=$?; tail -4 /tmp/up.log"
+            p + f"timeout 180 {c} up -d {wait} >/tmp/up.log 2>&1; echo up_exit=$?; tail"
+            " -4 /tmp/up.log"
         )
         print(out.splitlines()[0] + f" after {time.time() - t:.0f}s")
         if not out.startswith("up_exit=0"):

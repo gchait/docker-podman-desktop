@@ -15,7 +15,8 @@ WantedBy=default.target
 def install_unit(command="sleep infinity", service=""):
     """A shell command that writes the unit for the current user and (re)starts it."""
     return (
-        "mkdir -p ~/.config/containers/systemd && cat > ~/.config/containers/systemd/q.container <<'EOF'\n"
+        "mkdir -p ~/.config/containers/systemd && cat >"
+        " ~/.config/containers/systemd/q.container <<'EOF'\n"
         + UNIT.format(command=command, service=service)
         + "EOF\nsystemctl --user daemon-reload && systemctl --user restart q.service"
     )

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fedora 45 VM: why rootful Podman's published port is unreachable with firewalld, and whether rootless Podman can
-publish port 80."""
+"""Fedora 45 VM: why rootful Podman's published port is unreachable with firewalld, and
+whether rootless Podman can publish port 80."""
 
 import time
 
@@ -14,21 +14,23 @@ with VM(
     print(
         vm.root(
             FEDORA_WORKSTATION
-            + "dnf -y -q --refresh upgrade podman netavark >/dev/null 2>&1; "
-            "dnf -y -q install firewalld moby-engine podman >/dev/null 2>&1; "
-            "rpm -q podman netavark firewalld moby-engine; systemctl enable --now firewalld docker"
+            + "dnf -y -q --refresh upgrade podman netavark >/dev/null 2>&1; dnf -y -q"
+            " install firewalld moby-engine podman >/dev/null 2>&1; rpm -q podman"
+            " netavark firewalld moby-engine; systemctl enable --now firewalld docker"
         ),
         flush=True,
     )
     print(
         "netavark firewall driver: "
         + vm.root(
-            "podman info -f '{{.Host.NetworkBackendInfo.Package}}'; "
-            "grep -rs firewall_driver /usr/share/containers/containers.conf /etc/containers/ | head -3"
+            "podman info -f '{{.Host.NetworkBackendInfo.Package}}'; grep -rs"
+            " firewall_driver /usr/share/containers/containers.conf /etc/containers/ |"
+            " head -3"
         )
     )
     vm.root(
-        f"docker run -d -q -p 8001:80 {NGINX} >/dev/null; podman run -d -q -p 8002:80 {NGINX} >/dev/null"
+        f"docker run -d -q -p 8001:80 {NGINX} >/dev/null; podman run -d -q -p 8002:80"
+        f" {NGINX} >/dev/null"
     )
     time.sleep(4)
     print(
@@ -55,8 +57,9 @@ with VM(
     print(
         vm.run(
             "dev",
-            f"podman run -d --name low -p 80:80 {NGINX}; echo exit=$?; sleep 3; "
-            "podman ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'; ss -ltnp 2>/dev/null | grep ':80 '",
+            f"podman run -d --name low -p 80:80 {NGINX}; echo exit=$?; sleep 3; podman"
+            " ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'; ss -ltnp"
+            " 2>/dev/null | grep ':80 '",
         )
     )
     print(
@@ -67,6 +70,7 @@ with VM(
     )
     print(
         vm.root(
-            "getcap /usr/bin/pasta /usr/bin/pasta.avx2 2>/dev/null; sysctl net.ipv4.ip_unprivileged_port_start"
+            "getcap /usr/bin/pasta /usr/bin/pasta.avx2 2>/dev/null; sysctl"
+            " net.ipv4.ip_unprivileged_port_start"
         )
     )

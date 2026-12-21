@@ -1,4 +1,5 @@
-"""Boot a disposable systemd sandbox (dpd-fedora45 / dpd-ubuntu2604) and run commands in it as root or as 'dev'."""
+"""Boot a disposable systemd sandbox (dpd-fedora45 / dpd-ubuntu2604) and run commands in
+it as root or as 'dev'."""
 
 import shlex
 import subprocess
@@ -36,9 +37,11 @@ class Sandbox:
             args += ["-v", f"{src}:{dst}:ro"]
         subprocess.run(args + [image], check=True, capture_output=True)
         self.wait_booted()
-        # A real desktop has no container marker; tools such as Testcontainers change behavior when they see one.
+        # A real desktop has no container marker; tools such as Testcontainers change
+        # behavior when they see one.
         self.root(
-            "unlink /.dockerenv; systemctl start docker.service; systemctl start user@$(id -u dev).service"
+            "unlink /.dockerenv; systemctl start docker.service; systemctl start"
+            " user@$(id -u dev).service"
         )
         self.uid = self.root("id -u dev")
 
@@ -65,7 +68,10 @@ class Sandbox:
         return (r.stdout + r.stderr).strip()
 
     def dev(self, script):
-        env = f"export XDG_RUNTIME_DIR=/run/user/{self.uid} DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus; cd ~; "
+        env = (
+            f"export XDG_RUNTIME_DIR=/run/user/{self.uid}"
+            f" DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/{self.uid}/bus; cd ~; "
+        )
         out = self.root(f"runuser -l dev -c {shlex.quote(env + script)}")
         return "\n".join(
             l for l in out.splitlines() if "is not a shared mount" not in l

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Run one Testcontainers (Java) Postgres test against rootful Docker and rootless Podman, with Ryuk on and off.
+"""Run one Testcontainers (Java) Postgres test against rootful Docker and rootless
+Podman, with Ryuk on and off.
 
 Usage: testcontainers_test.py SANDBOX_IMAGE
 """
@@ -41,19 +42,22 @@ with Sandbox(sys.argv[1], mounts=[(fixture, "/fixture")]) as sb:
             env = ""
         t = time.time()
         out = sb.dev(
-            f"cd proj; env {env} timeout 300 mvn -B test >/tmp/mvn.log 2>&1; echo mvn_exit=$?; "
-            "grep -E 'Tests run:|ENGINE=|BUILD (SUCCESS|FAILURE)' /tmp/mvn.log | sort -u | head -4; "
-            "grep -iE 'ryuk|Could not find a valid Docker|permission denied|Exception:' /tmp/mvn.log | sort -u | head -4"
+            f"cd proj; env {env} timeout 300 mvn -B test >/tmp/mvn.log 2>&1; echo"
+            " mvn_exit=$?; grep -E 'Tests run:|ENGINE=|BUILD (SUCCESS|FAILURE)'"
+            " /tmp/mvn.log | sort -u | head -4; grep -iE 'ryuk|Could not find a valid"
+            " Docker|permission denied|Exception:' /tmp/mvn.log | sort -u | head -4"
         )
         print(out + f"\n  (took {time.time() - t:.0f}s)")
         time.sleep(10)
         left = sb.dev(
-            "podman ps -a --format '{{.Image}} {{.Status}}' 2>/dev/null; docker ps -a --format '{{.Image}} {{.Status}}' 2>/dev/null"
+            "podman ps -a --format '{{.Image}} {{.Status}}' 2>/dev/null; docker ps -a"
+            " --format '{{.Image}} {{.Status}}' 2>/dev/null"
         )
         print(
             "  containers left behind 10s later: "
             + (left.replace("\n", "; ") or "none")
         )
         sb.dev(
-            "podman rm -af >/dev/null 2>&1; docker ps -aq | xargs -r docker rm -f >/dev/null 2>&1"
+            "podman rm -af >/dev/null 2>&1; docker ps -aq | xargs -r docker rm -f"
+            " >/dev/null 2>&1"
         )
