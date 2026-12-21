@@ -34,7 +34,6 @@ IMAGES = {
 }
 NGINX = "docker.io/library/nginx:alpine"
 
-# Turns Fedora's cloud image into Workstation, which brings its firewalld zone.
 FEDORA_WORKSTATION = (
     "dnf -y -q swap fedora-release-identity-cloud fedora-release-identity-workstation >/dev/null 2>&1; "
     "dnf -y -q install fedora-release-workstation >/dev/null 2>&1; "
