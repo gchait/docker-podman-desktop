@@ -15,13 +15,13 @@ fixture = Path(__file__).resolve().parent.parent / "fixtures/testcontainers"
 with VM("tc-fedora", IMAGES["fedora"]) as vm:
     print(
         vm.root(
-            "dnf -y -q --refresh install moby-engine podman maven >/dev/null 2>&1; rpm"
-            " -q moby-engine podman maven; java -version 2>&1 | head -1; usermod -aG"
-            " docker dev"
+            "dnf -y -q --refresh install moby-engine podman maven >/dev/null 2>&1;"
+            + " rpm -q moby-engine podman maven; java -version 2>&1 | head -1;"
+            + " usermod -aG docker dev"
         ),
         flush=True,
     )
-    subprocess.run(
+    _ = subprocess.run(
         [
             "scp",
             *SSH_OPTIONS,
@@ -67,14 +67,16 @@ with VM("tc-fedora", IMAGES["fedora"]) as vm:
     for label, env, prep in cases:
         print(f"--- {label}", flush=True)
         if prep:
-            vm.run("op" if prep.startswith("sudo") else "dev", prep)
+            _ = vm.run("op" if prep.startswith("sudo") else "dev", prep)
         if "docker" in label.lower():
             print(
                 "  docker.socket: "
                 + vm.run(
                     "op",
-                    "systemctl is-enabled docker.socket; systemctl is-active"
-                    " docker.socket | head -1",
+                    (
+                        "systemctl is-enabled docker.socket; systemctl is-active"
+                        " docker.socket | head -1"
+                    ),
                 ),
                 flush=True,
             )
@@ -82,9 +84,11 @@ with VM("tc-fedora", IMAGES["fedora"]) as vm:
         print(
             vm.run(
                 "dev",
-                f"cd proj && env {env} timeout 300 mvn -B test >/tmp/mvn.log 2>&1; echo"
-                " mvn_exit=$?; grep -E 'Tests run: 1,|Could not find a valid'"
-                " /tmp/mvn.log | sort -u | head -2",
+                (
+                    f"cd proj && env {env} timeout 300 mvn -B test >/tmp/mvn.log 2>&1;"
+                    " echo mvn_exit=$?; grep -E 'Tests run: 1,|Could not find a valid'"
+                    " /tmp/mvn.log | sort -u | head -2"
+                ),
             )
             + f"  ({time.time() - t:.0f}s)",
             flush=True,

@@ -18,7 +18,7 @@ with Sandbox(sys.argv[1], mounts=[(fixture, "/fixture")]) as sb:
     print(
         sb.dev(
             "systemctl --user start podman.socket; cp -r /fixture proj; cd proj; "
-            "mvn -q -B dependency:go-offline >/dev/null 2>&1; echo deps_exit=$?"
+            + "mvn -q -B dependency:go-offline >/dev/null 2>&1; echo deps_exit=$?"
         )
     )
     sock = f"/run/user/{sb.uid}/podman/podman.sock"
@@ -38,26 +38,27 @@ with Sandbox(sys.argv[1], mounts=[(fixture, "/fixture")]) as sb:
     for label, env in cases:
         print(f"--- {label}")
         if env == "STOP_DOCKER":
-            sb.root("systemctl stop docker.socket docker.service")
+            _ = sb.root("systemctl stop docker.socket docker.service")
             env = ""
         t = time.time()
         out = sb.dev(
             f"cd proj; env {env} timeout 300 mvn -B test >/tmp/mvn.log 2>&1; echo"
-            " mvn_exit=$?; grep -E 'Tests run:|ENGINE=|BUILD (SUCCESS|FAILURE)'"
-            " /tmp/mvn.log | sort -u | head -4; grep -iE 'ryuk|Could not find a valid"
-            " Docker|permission denied|Exception:' /tmp/mvn.log | sort -u | head -4"
+            + " mvn_exit=$?; grep -E 'Tests run:|ENGINE=|BUILD (SUCCESS|FAILURE)'"
+            + " /tmp/mvn.log | sort -u | head -4; grep -iE 'ryuk|Could not find a"
+            + " valid Docker|permission denied|Exception:' /tmp/mvn.log | sort -u |"
+            + " head -4"
         )
         print(out + f"\n  (took {time.time() - t:.0f}s)")
         time.sleep(10)
         left = sb.dev(
-            "podman ps -a --format '{{.Image}} {{.Status}}' 2>/dev/null; docker ps -a"
-            " --format '{{.Image}} {{.Status}}' 2>/dev/null"
+            "podman ps -a --format '{{.Image}} {{.Status}}' 2>/dev/null; docker ps"
+            + " -a --format '{{.Image}} {{.Status}}' 2>/dev/null"
         )
         print(
             "  containers left behind 10s later: "
             + (left.replace("\n", "; ") or "none")
         )
-        sb.dev(
+        _ = sb.dev(
             "podman rm -af >/dev/null 2>&1; docker ps -aq | xargs -r docker rm -f"
-            " >/dev/null 2>&1"
+            + " >/dev/null 2>&1"
         )

@@ -14,9 +14,12 @@ with VM(
     print(
         vm.root(
             FEDORA_WORKSTATION
-            + "dnf -y -q --refresh upgrade podman netavark >/dev/null 2>&1; dnf -y -q"
-            " install firewalld moby-engine podman >/dev/null 2>&1; rpm -q podman"
-            " netavark firewalld moby-engine; systemctl enable --now firewalld docker"
+            + (
+                "dnf -y -q --refresh upgrade podman netavark >/dev/null 2>&1; dnf -y -q"
+                " install firewalld moby-engine podman >/dev/null 2>&1; rpm -q podman"
+                " netavark firewalld moby-engine; systemctl enable --now firewalld"
+                " docker"
+            )
         ),
         flush=True,
     )
@@ -24,13 +27,13 @@ with VM(
         "netavark firewall driver: "
         + vm.root(
             "podman info -f '{{.Host.NetworkBackendInfo.Package}}'; grep -rs"
-            " firewall_driver /usr/share/containers/containers.conf /etc/containers/ |"
-            " head -3"
+            + " firewall_driver /usr/share/containers/containers.conf"
+            + " /etc/containers/ | head -3"
         )
     )
-    vm.root(
-        f"docker run -d -q -p 8001:80 {NGINX} >/dev/null; podman run -d -q -p 8002:80"
-        f" {NGINX} >/dev/null"
+    _ = vm.root(
+        f"docker run -d -q -p 8001:80 {NGINX} >/dev/null; podman run -d -q -p"
+        + f" 8002:80 {NGINX} >/dev/null"
     )
     time.sleep(4)
     print(
@@ -44,10 +47,12 @@ with VM(
     print(
         vm.root("nft list ruleset | grep -nE 'table|chain|8002|10.88|dnat' | head -60")
     )
-    vm.root("systemctl stop firewalld")
+    _ = vm.root("systemctl stop firewalld")
     time.sleep(2)
     print("firewalld stopped: docker", vm.probe(8001), "rootful podman", vm.probe(8002))
-    vm.root("systemctl start firewalld; podman network reload --all >/dev/null 2>&1")
+    _ = vm.root(
+        "systemctl start firewalld; podman network reload --all >/dev/null 2>&1"
+    )
     time.sleep(2)
     print(
         "firewalld started again + podman network reload: rootful podman",
@@ -57,9 +62,11 @@ with VM(
     print(
         vm.run(
             "dev",
-            f"podman run -d --name low -p 80:80 {NGINX}; echo exit=$?; sleep 3; podman"
-            " ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'; ss -ltnp"
-            " 2>/dev/null | grep ':80 '",
+            (
+                f"podman run -d --name low -p 80:80 {NGINX}; echo exit=$?; sleep 3;"
+                " podman ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'; ss -ltnp"
+                " 2>/dev/null | grep ':80 '"
+            ),
         )
     )
     print(
@@ -71,6 +78,6 @@ with VM(
     print(
         vm.root(
             "getcap /usr/bin/pasta /usr/bin/pasta.avx2 2>/dev/null; sysctl"
-            " net.ipv4.ip_unprivileged_port_start"
+            + " net.ipv4.ip_unprivileged_port_start"
         )
     )

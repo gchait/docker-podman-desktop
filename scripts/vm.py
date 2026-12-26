@@ -13,8 +13,10 @@ import socket
 import subprocess
 import threading
 import time
+from collections.abc import Iterable
 from functools import partial
 from pathlib import Path
+from typing import cast, final, overload, override
 
 ROOT = Path(__file__).resolve().parent.parent / "vm"
 KEY = ROOT / "keys/id_ed25519"
@@ -54,20 +56,34 @@ ssh_pwauth: false
 """
 
 
-def free_port():
+def free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+        return cast(int, s.getsockname()[1])
 
 
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    @override
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+@final
 class VM:
-    def __init__(self, name, image, forwards=(), memory=4096, disk="30G"):
+    def __init__(
+        self,
+        name: str,
+        image: Path,
+        forwards: Iterable[int] = (),
+        memory: int = 4096,
+        disk: str = "30G",
+    ) -> None:
         self.dir = ROOT / "run" / name
         self.dir.mkdir(parents=True, exist_ok=True)
         self.disk = self.dir / "disk.qcow2"
         self.ssh_port = free_port()
         self.forwards = {g: free_port() for g in forwards}
-        subprocess.run(
+        _ = subprocess.run(
             [
                 "qemu-img",
                 "create",
@@ -85,16 +101,15 @@ class VM:
         )
         seed = self.dir / "seed"
         seed.mkdir(exist_ok=True)
-        (seed / "user-data").write_text(
+        _ = (seed / "user-data").write_text(
             USER_DATA.format(key=(KEY.with_suffix(".pub")).read_text().strip())
         )
-        (seed / "meta-data").write_text(
+        _ = (seed / "meta-data").write_text(
             f"instance-id: {name}\nlocal-hostname: {name}\n"
         )
-        (seed / "vendor-data").write_text("")
-        handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(seed))
+        _ = (seed / "vendor-data").write_text("")
+        handler = partial(QuietHandler, directory=str(seed))
         self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-        http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         fwd = ",".join(
             [f"hostfwd=tcp:127.0.0.1:{self.ssh_port}-:22"]
@@ -130,11 +145,11 @@ class VM:
         ]
         self.start()
 
-    def start(self):
-        subprocess.run(self.args, check=True)
+    def start(self) -> None:
+        _ = subprocess.run(self.args, check=True)
         self.wait_ssh()
 
-    def wait_ssh(self, timeout=600):
+    def wait_ssh(self, timeout: int = 600) -> None:
         end = time.time() + timeout
         while time.time() < end:
             if self.run("op", "true", check_timeout=15) is not None and (
@@ -145,7 +160,15 @@ class VM:
             time.sleep(5)
         raise TimeoutError(f"no ssh on {self.dir}")
 
-    def run(self, user, script, check_timeout=None):
+    @overload
+    def run(self, user: str, script: str) -> str: ...
+
+    @overload
+    def run(self, user: str, script: str, check_timeout: int) -> str | None: ...
+
+    def run(
+        self, user: str, script: str, check_timeout: int | None = None
+    ) -> str | None:
         cmd = [
             "ssh",
             *SSH_OPTIONS,
@@ -165,15 +188,17 @@ class VM:
                 timeout=check_timeout or 1800,
             )
         except subprocess.TimeoutExpired:
+            if check_timeout is None:
+                raise
             return None
         if check_timeout and r.returncode == 255:
             return None
         return (r.stdout + r.stderr).strip()
 
-    def root(self, script):
+    def root(self, script: str) -> str:
         return self.run("op", "sudo bash -c " + shlex.quote(script))
 
-    def http_code(self, port):
+    def http_code(self, port: int) -> str:
         """The status code a forwarded guest port returns to the host, or 000
         without an answer."""
         url = f"http://127.0.0.1:{self.forwards[port]}/"
@@ -184,18 +209,18 @@ class VM:
             text=True,
         ).stdout
 
-    def probe(self, port):
+    def probe(self, port: int) -> str:
         return "REACHABLE" if self.http_code(port) == "200" else "blocked"
 
-    def reboot(self):
+    def reboot(self) -> None:
         """Reboot from inside, then wait for ssh. Returns without logging anyone in
         except the admin probe."""
-        self.run("op", "sudo systemctl reboot", check_timeout=10)
+        _ = self.run("op", "sudo systemctl reboot", check_timeout=10)
         time.sleep(15)
         self.wait_ssh()
 
-    def stop(self):
-        self.run("op", "sudo systemctl poweroff", check_timeout=10)
+    def stop(self) -> None:
+        _ = self.run("op", "sudo systemctl poweroff", check_timeout=10)
         for _ in range(60):
             if (
                 subprocess.run(
@@ -207,7 +232,7 @@ class VM:
             time.sleep(1)
         self.httpd.shutdown()
 
-    def pid(self):
+    def pid(self) -> str:
         return subprocess.run(
             ["sudo", "-n", "cat", str(self.pidfile)],
             check=False,
@@ -215,8 +240,8 @@ class VM:
             text=True,
         ).stdout.strip()
 
-    def __enter__(self):
+    def __enter__(self) -> "VM":
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: object) -> None:
         self.stop()

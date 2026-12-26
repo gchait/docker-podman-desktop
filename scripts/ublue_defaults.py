@@ -23,9 +23,9 @@ with Sandbox("dpd-fedora45") as sb:
         print(f"=== {img}")
         print(
             sb.root(
-                f"podman pull -q {img} >/dev/null 2>&1 || echo pull failed; "
-                f"podman run --rm --cgroups=disabled --entrypoint /bin/bash {img} -c"
-                f' "{PROBE}" 2>&1; '
-                f"podman rmi -f {img} >/dev/null 2>&1"
+                f"podman pull -q {img} >/dev/null 2>&1 || echo pull failed; podman"
+                + f" run --rm --cgroups=disabled --entrypoint /bin/bash {img} -c"
+                + f' "{PROBE}" 2>&1; '
+                + f"podman rmi -f {img} >/dev/null 2>&1"
             )
         )

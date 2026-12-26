@@ -11,13 +11,13 @@ from sandbox import Sandbox
 
 with Sandbox(sys.argv[1]) as sb:
     print(sb.root("grep ^PRETTY /etc/os-release"))
-    sb.dev(install_unit())
+    _ = sb.dev(install_unit())
     print("before reboot: q.service " + sb.dev("systemctl --user is-active q.service"))
     print(
         "linger: "
         + sb.root(
-            "loginctl disable-linger dev; ls /var/lib/systemd/linger/ | tr '\\n' ' ';"
-            " echo '(empty = off)'"
+            "loginctl disable-linger dev; ls /var/lib/systemd/linger/ | tr '\\n' '"
+            + " '; echo '(empty = off)'"
         )
     )
     sb.reboot()
@@ -28,10 +28,12 @@ with Sandbox(sys.argv[1]) as sb:
         + "; systemd-q container "
         + sb.dev(
             "podman ps -a --filter name=systemd-q --format '{{.State}}' | grep . ||"
-            " echo absent"
+            + " echo absent"
         )
     )
-    sb.root(f"systemctl start user@{sb.uid}.service")  # what pam_systemd does at login
+    _ = sb.root(
+        f"systemctl start user@{sb.uid}.service"
+    )  # what pam_systemd does at login
     elapsed = 0
     for checkpoint in (15, 30, 60):
         time.sleep(checkpoint - elapsed)
@@ -44,7 +46,7 @@ with Sandbox(sys.argv[1]) as sb:
         )
     print(sb.dev("journalctl --user -u q.service --no-pager 2>/dev/null | tail -5"))
     print("linger on, reboot again:")
-    sb.root("loginctl enable-linger dev")
+    _ = sb.root("loginctl enable-linger dev")
     sb.reboot()
     time.sleep(20)
     print(

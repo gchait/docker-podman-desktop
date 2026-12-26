@@ -14,10 +14,10 @@ from vm import FEDORA_WORKSTATION, IMAGES, NGINX, VM
 distro = sys.argv[1]
 
 
-def state(vm):
+def state(vm: VM) -> str:
     return vm.root(
         "printf 'ip_forward=%s ' $(sysctl -n net.ipv4.ip_forward); "
-        "iptables -S FORWARD 2>/dev/null | head -1 || echo 'no iptables'"
+        + "iptables -S FORWARD 2>/dev/null | head -1 || echo 'no iptables'"
     )
 
 
@@ -26,9 +26,11 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
         print(
             vm.root(
                 FEDORA_WORKSTATION
-                + "dnf -y -q --refresh install firewalld podman iptables-nft >/dev/null"
-                " 2>&1; rpm -q podman netavark firewalld; systemctl enable --now"
-                " firewalld"
+                + (
+                    "dnf -y -q --refresh install firewalld podman iptables-nft"
+                    " >/dev/null 2>&1; rpm -q podman netavark firewalld; systemctl"
+                    " enable --now firewalld"
+                )
             ),
             flush=True,
         )
@@ -45,9 +47,9 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
     else:
         print(
             vm.root(
-                "export DEBIAN_FRONTEND=noninteractive; apt-get -qq update >/dev/null;"
-                " apt-get -qq install -y podman ufw >/dev/null 2>&1; dpkg-query -W"
-                " podman netavark ufw"
+                "export DEBIAN_FRONTEND=noninteractive; apt-get -qq update"
+                + " >/dev/null; apt-get -qq install -y podman ufw >/dev/null 2>&1;"
+                + " dpkg-query -W podman netavark ufw"
             ),
             flush=True,
         )
@@ -65,7 +67,7 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
             "export DEBIAN_FRONTEND=noninteractive; apt-get -qq install -y docker.io"
             " >/dev/null 2>&1; systemctl start docker"
         )
-    vm.root(f"podman run -d -q -p 8002:80 {NGINX} >/dev/null")
+    _ = vm.root(f"podman run -d -q -p 8002:80 {NGINX} >/dev/null")
     time.sleep(4)
     print(
         "local: "
@@ -76,10 +78,10 @@ with VM(f"rootful-{distro}", IMAGES[distro], forwards=[8002]) as vm:
         ("Docker installed and running", install_docker),
     ):
         if prep:
-            vm.root(prep)
+            _ = vm.root(prep)
             time.sleep(3)
         for label, cmd in firewalls:
-            vm.root(cmd)
+            _ = vm.root(cmd)
             time.sleep(2)
             print(
                 f"{phase}, {label}: rootful Podman {vm.probe(8002)}   [{state(vm)}]",
